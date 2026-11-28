@@ -101,6 +101,9 @@ SOILS = [
     (19.3, -99.0, 400, 0.85),   # Trans-Mexican volcanic belt
     (14.5, -90.5, 300, 0.80),   # Guatemalan and Salvadoran volcanic highlands
     (-7.3, 110.0, 400, 0.85),   # Java (volcanic)
+    (-6.9, 107.5, 250, 0.85),   # west Java (volcanic)
+    (-7.8, 112.8, 250, 0.85),   # east Java (volcanic)
+    (-8.4, 115.5, 180, 0.85),   # Bali and Lombok (volcanic)
     (-13.0, -73.5, 650, 0.65),  # central Andean valleys (Cuzco, Mantaro, Ayacucho)
     (-16.0, -69.0, 450, 0.60),  # the Titicaca basin
     (32.8, 130.8, 300, 0.75),   # Kyushu (volcanic ash and alluvium)
