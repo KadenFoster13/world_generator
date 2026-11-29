@@ -293,7 +293,7 @@ def earth_climate(grid, elevation_m, lapse_c_per_km, growing_temp_c, growing_rai
     difference between each cell's height and its half-degree cell's average (finer maps
     and Enhance), and the season figures the generator uses, from the real months: the
     warmest and coldest month, the wettest and driest month, how much of the rain falls in
-    the wetter half of the year, the months warm enough to grow crops and the months both
+    the wetter half of the year and in the colder half, the months warm enough to grow crops and the months both
     warm and wet enough (so monsoon summers and Mediterranean dry summers come out right).
 
     Returns (temperature C, precipitation mm/yr, seasons dict), meant for land cells."""
@@ -307,10 +307,12 @@ def earth_climate(grid, elevation_m, lapse_c_per_km, growing_temp_c, growing_rai
     wet_half = np.sort(rains, axis=0)[6:].mean(axis=0)                 # the six wettest months
     seasonality = np.clip(12 * wet_half / np.maximum(precip, 1e-6) - 1, 0, 0.9)
     warm = np.clip((temps - growing_temp_c) / 3 + 0.5, 0, 1)            # per month, 0..1
+    cold_half = np.argsort(temps, axis=0)[:6]                          # the six coldest months
+    winter_rain = np.take_along_axis(rains, cold_half, axis=0).sum(axis=0) / np.maximum(precip, 1e-6)
     wet, runoff = _water_balance(temps, rains, growing_rain_mm)
     seasons = dict(warmest_month_c=temps.max(axis=0), coldest_month_c=temps.min(axis=0),
                    wettest_month_mm=rains.max(axis=0), driest_month_mm=rains.min(axis=0),
-                   rain_seasonality=seasonality, warm_months=warm.sum(axis=0),
+                   rain_seasonality=seasonality, winter_rain=winter_rain, warm_months=warm.sum(axis=0),
                    growing_months=np.minimum(warm, wet).sum(axis=0),
                    runoff_mm=runoff)    # taken out by the generator for its rivers
     return temperature, precip, seasons

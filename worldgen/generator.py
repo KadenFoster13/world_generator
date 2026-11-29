@@ -163,6 +163,7 @@ class World:
     wettest_month_mm: np.ndarray = None
     driest_month_mm: np.ndarray = None
     rain_seasonality: np.ndarray = None
+    winter_rain: np.ndarray = None
     warm_months: np.ndarray = None
     growing_months: np.ndarray = None
     # --- rivers on cell edges: "_east" = edge to the cell on the right, "_south" = below
@@ -1218,9 +1219,12 @@ def _seasons(cfg, lat, wobbly_lat, subtropics, temperature, precip, wind):
                   + 6 * np.clip((driest - GROWING_RAIN_MM / 2) / GROWING_RAIN_MM, 0, 1))
     # Where the rain comes in winter (Mediterranean), warm and wet months overlap less.
     growing = np.clip(np.minimum(warm_months, wet_months) - 4 * mediterranean, 0, 12)
+    # Share of the rain in the colder half of the year: high on Mediterranean-type coasts,
+    # low in monsoon lands and the tropical wet/dry belt (summer rain).
+    winter_rain = np.clip(0.5 + 0.9 * mediterranean - 0.6 * monsoon - 0.5 * tropical_wet_dry, 0, 1)
     return dict(warmest_month_c=warmest, coldest_month_c=coldest, wettest_month_mm=wettest,
-                driest_month_mm=driest, rain_seasonality=seasonality, warm_months=warm_months,
-                growing_months=growing)
+                driest_month_mm=driest, rain_seasonality=seasonality, winter_rain=winter_rain,
+                warm_months=warm_months, growing_months=growing)
 
 
 def apply_climate(terrain: Terrain, cfg: WorldConfig) -> World:

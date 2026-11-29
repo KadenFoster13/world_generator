@@ -21,6 +21,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `wettest_month_mm` | mm | rain in the wettest month |
 | `driest_month_mm` | mm | rain in the driest month |
 | `rain_seasonality` | 0..1 | 0 = rain all year, 1 = all rain in one season |
+| `winter_rain` | 0..1 | share of the rain in the colder half of the year: high on Mediterranean-type coasts (dry summers), low in monsoon lands (1.6.12) |
 | `warm_months` | months | months warmer than 5 C |
 | `growing_months` | months | months both warm (>5 C) and wet (>40 mm) enough for crops without irrigation |
 | `biome` | index | index into metadata['biomes']; on Earth, the humid grasslands fire and grazing kept open (the prairie and the Pampas: `earth_data.GRASSLANDS`) are grassland, 1.6.9 |
