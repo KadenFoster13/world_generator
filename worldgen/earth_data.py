@@ -21,8 +21,9 @@ HOMELANDS = {
     # wild einkorn, emmer and barley: the Fertile Crescent; foxtail and broomcorn millet: the
     # middle Yellow River (a temperate dry-country grain like wheat, tamed there ~8000 BCE)
     "temperate_grain": [(37.0, 40.0, 450), (34.0, 46.5, 350), (32.5, 36.0, 250), (35.0, 111.0, 400)],
-    # rye and oats: Anatolia and the Caucasus, spreading north as weeds of wheat
-    "cold_grain": [(39.5, 42.0, 450), (44.0, 40.0, 400)],
+    # wild rye and oats: eastern Anatolia, Transcaucasia and northwest Iran (they reached
+    # Europe and the steppe later, as weeds in wheat fields, and were tamed there as such)
+    "cold_grain": [(39.5, 42.0, 450), (41.0, 45.5, 300)],
     # wild rice: the middle and lower Yangtze; the Ganges plain
     "wet_grain": [(30.0, 116.0, 400), (30.5, 112.0, 300), (25.5, 85.0, 400)],
     # sorghum and pearl millet: the Sahel and Sudan; browntop and little millet: the Deccan
@@ -64,11 +65,14 @@ HOMELANDS = {
 # Maize's ancestor (Balsas teosinte) grows only in southwestern Mexico; wild lentils,
 # peas, soybeans and beans stay near their homelands: Texas and eastern North America
 # had none to tame. Wild manioc grows on the southern rim of the Amazon, not across the
-# continent; wild yams in West Africa's yam belt.)
+# continent; wild yams in West Africa's yam belt. Wild rye and oats stay in the uplands of
+# eastern Anatolia, the Caucasus and Iran; wild mouflon and bezoar goats from Anatolia to the
+# Zagros and the Iranian plateau, not on the open steppe or in Europe. Wild cattle and boar
+# did range from Spain to China and stay wide: who tamed them is decided by who farmed.)
 REACH_KM = {
-    "temperate_grain": 700, "cold_grain": 1500, "wet_grain": 600, "slow_grain": 250, "highland_tuber": 900,
+    "temperate_grain": 350, "cold_grain": 200, "wet_grain": 600, "slow_grain": 250, "highland_tuber": 900,
     "legume": 400, "tropical_tuber": 700,
-    "sheep_goat": 1800, "horse": 2500, "camel": 1800, "llama": 1400, "fowl": 1500,
+    "sheep_goat": 450, "horse": 2500, "camel": 1800, "llama": 1400, "fowl": 1500,
 }
 
 # -------------------------------------------------------------------- soils
