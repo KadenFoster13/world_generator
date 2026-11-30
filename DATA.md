@@ -130,6 +130,7 @@ Index into the first axis of `species_suitability` and `species_native`.
 
 Cattle and pigs live in temperate rainforest too (southern China, southern Japan), from 1.6.8.
 Maize-like grain feeds 1.5x a wheat-like one (1.3 before 1.6.9): far more grain per field and per seed sown.
+Millet/sorghum-like grain is slower to tame (difficulty 2.0, 1.1 before 1.6.15): wild sorghum was harvested ~3,000 years before tamed forms appear.
 
 ## Climate over time
 

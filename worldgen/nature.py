@@ -51,8 +51,11 @@ SPECIES = (
             difficulty=1.4, chance=0.5, uses=("food", "fodder"), food=0.8),
     Species("wet_grain", "wetland grain (rice-like)", "crop", (18, 29), 4, (1000, 3000), 6,
             elevation=(-100, 1500), needs_water=True, difficulty=1.5, chance=0.45, uses=("food",), food=1.2),
+    # Slow to tame: wild sorghum and pearl millet were harvested for some 3,000 years (Nabta
+    # Playa, ~6000 BCE) before tamed forms appear (~3000-2500 BCE): their seed heads shatter
+    # and ripen unevenly, so harvesting selected for tame traits only slowly.
     Species("tropical_grain", "dry grain (millet/sorghum-like)", "crop", (18, 30), 5, (300, 1200), 4,
-            difficulty=1.1, chance=0.55, uses=("food", "fodder"), food=0.8),
+            difficulty=2.0, chance=0.55, uses=("food", "fodder"), food=0.8),
     Species("slow_grain", "big grain, slow to tame (maize-like)", "crop", (14, 28), 6, (500, 2500), 4,
             difficulty=2.0, chance=0.35, homelands=(1, 1), uses=("food", "fodder"), food=1.5),
     Species("legume", "pulses (bean/lentil-like)", "crop", (6, 28), 6, (300, 1300), 3,
