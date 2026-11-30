@@ -4,7 +4,9 @@ Times are in simulation years: year 0 corresponds to about 10,000 BCE (the end o
 last ice age), year 10,000 to about 1 CE and year 12,000 to about 2000 CE.
 
 The broad shape follows Earth's Holocene: a cold start, abrupt warming, a warm peak
-around 6000-4000 BCE, slow cooling, and medieval-warm / little-ice-age swings. On top
+around 6000-4000 BCE, slow cooling, and medieval-warm / little-ice-age swings. The
+early-Holocene summer monsoon is stronger in the northern subtropics until ~3000 BCE
+(the "green Sahara": see MONSOON). On top
 of that, each world gets its own regional swings, megadroughts and volcanic winters,
 all deterministic from the world seed. Warming from industry is not included: that is
 the history simulator's job.
@@ -29,6 +31,19 @@ SEA_LEVEL = (
     (-12000, -120), (-3000, -95), (0, -55), (1000, -45), (2000, -35), (3000, -25),
     (4000, -15), (5000, -6), (6000, -2), (7000, 0), (10 ** 6, 0),
 )
+# The early-Holocene monsoon: with the Earth nearest the sun in the northern summer (the
+# precession cycle), northern summers were hotter and the summer monsoon reached far into
+# the subtropics. The Sahara had lakes, rivers and grassland (the African Humid Period,
+# ~9500-3500 BCE), and Arabia and the Thar were wetter; it ended over a few centuries around
+# 3500-3000 BCE as the orbit moved on. Extra rain (mm a year) at the band's peak, by year.
+MONSOON = (
+    (-12000, 0.0), (-500, 0.0), (500, 0.6), (1500, 1.0), (5000, 1.0), (6000, 0.6),
+    (6800, 0.15), (7300, 0.0), (10 ** 6, 0.0),
+)
+MONSOON_PEAK_MM = 400.0   # most extra rain a year, at ~19 degrees north
+MONSOON_LAT = 19.0        # centre of the band, degrees north
+MONSOON_WIDTH = 6.5       # its width (Gaussian), degrees
+
 PATTERNS = 4             # independent regional patterns of warm/cold and wet/dry
 DROUGHTS_PER_1000_YEARS = 3.0
 VOLCANIC_WINTERS_PER_1000_YEARS = 8.0
@@ -47,6 +62,7 @@ class ClimateState:
     temperature_offset_c: np.ndarray  # change per cell, add to world.temperature_c
     precip_factor: np.ndarray     # multiply world.precip_mm by this
     sea_level_m: float
+    extra_rain_mm: np.ndarray     # rain added this year, mm (the early-Holocene monsoon)
     droughts: list                # (start, end, lat, lon, radius_km, severity) active this year
     volcanic: float               # cooling from volcanic eruptions this year, C
 
@@ -87,6 +103,9 @@ class ClimateHistory:
         self.volcanic = sorted((rng.uniform(start, end), rng.uniform(2, 6), rng.uniform(0.3, 1.5))
                                for _ in range(rng.poisson(VOLCANIC_WINTERS_PER_1000_YEARS * span / 1000)))
         self._xyz = np.stack(xyz, axis=-1)
+        lat = np.asarray(grid.lat, np.float32)
+        self.monsoon_band = np.where(world.ocean, 0.0, MONSOON_PEAK_MM * np.exp(
+            -((lat - MONSOON_LAT) / MONSOON_WIDTH) ** 2)).astype(np.float32)
 
     # --------------------------------------------------------------- queries
     def global_temperature(self, year):
@@ -94,6 +113,11 @@ class ClimateHistory:
         t = float(np.interp(year, years, temps))
         t += sum(a * np.sin(2 * np.pi * year / p + ph) for p, a, ph in self.global_cycles)
         return t - self.volcanic_cooling(year)
+
+    def monsoon(self, year):
+        """Strength of the early-Holocene monsoon in `year` (0..1)."""
+        years, values = zip(*MONSOON)
+        return float(np.interp(year, years, values))
 
     def volcanic_cooling(self, year):
         cooling = 0.0
@@ -138,4 +162,5 @@ class ClimateHistory:
             precip = precip * (1 - severity * ramp * self._drought_shape(lat, lon, radius_km))
         return ClimateState(year=year, global_temperature_c=g, temperature_offset_c=temp.astype(np.float32),
                             precip_factor=precip.astype(np.float32), sea_level_m=sea_level_m(year),
+                            extra_rain_mm=(self.monsoon(year) * self.monsoon_band).astype(np.float32),
                             droughts=active, volcanic=self.volcanic_cooling(year))

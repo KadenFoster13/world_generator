@@ -134,8 +134,10 @@ Maize-like grain feeds 1.5x a wheat-like one (1.3 before 1.6.9): far more grain 
 ## Climate over time
 
 `worldgen.ClimateHistory(world).at(year)` gives the temperature change and rainfall factor per
-cell, sea level, droughts and volcanic cooling for any simulation year (year 0 = about
-10,000 BCE). See `worldgen/climate_history.py`.
+cell, rain added by the early-Holocene monsoon (`extra_rain_mm`, from 1.6.14: up to 400 mm a
+year around 19 degrees north until ~3000 BCE, the "green Sahara"), sea level, droughts and
+volcanic cooling for any simulation year (year 0 = about 10,000 BCE). See
+`worldgen/climate_history.py`.
 
 ## Versions
 
