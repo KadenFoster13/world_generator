@@ -34,6 +34,7 @@ class Species:
     elevation: tuple = (-100, 3500)  # m
     needs_water: bool = False # needs rivers, lakes or wetland nearby (rice, dates)
     biomes: tuple = ()        # biomes it lives in (empty = any land biome)
+    frost: tuple = ()         # frost-tender: (coldest-month C where it dies out, where it thrives)
     difficulty: float = 1.0   # how hard to domesticate (1 = easy, 3 = very slow)
     chance: float = 0.6       # chance a large landmass has it at all
     homelands: tuple = (1, 2) # number of native homeland areas on a landmass that has it
@@ -62,8 +63,11 @@ SPECIES = (
             difficulty=1.0, chance=0.65, uses=("food",), food=0.7),
     Species("highland_tuber", "highland tuber (potato-like)", "crop", (4, 14), 5, (400, 1200), 3,
             elevation=(1000, 4200), difficulty=1.3, chance=0.35, homelands=(1, 1), uses=("food",), food=1.1),
+    # Frost kills the plants in the ground (manioc grows 8-24 months, yams and taro all year):
+    # grown where winters stay frost-free, not in the Pampas or the American South.
     Species("tropical_tuber", "tropical root crop (yam/taro-like)", "crop", (20, 30), 4, (1200, 3500), 6,
-            elevation=(-100, 1800), difficulty=1.5, chance=0.55, uses=("food",), food=1.0),
+            elevation=(-100, 1800), difficulty=1.5, chance=0.55, uses=("food",), food=1.0,
+            frost=(10.0, 15.0)),
     Species("tree_crop", "fruit and oil trees (olive/date/banana-like)", "crop", (12, 30), 5, (200, 2500), 4,
             difficulty=1.5, chance=0.6, uses=("food", "oil"), food=0.6),
     Species("fibre", "fibre plant (flax/cotton-like)", "crop", (10, 30), 6, (400, 1600), 4,
@@ -118,6 +122,9 @@ def species_suitability(world):
             s *= np.clip(np.maximum(world.fresh_water, world.wetland) / 0.6, 0, 1)
         if sp.biomes:
             s *= np.isin(world.biome, [BIOME_ID[b] for b in sp.biomes])
+        if sp.frost and getattr(world, "coldest_month_c", None) is not None:
+            lo, hi = sp.frost
+            s *= np.clip((world.coldest_month_c - lo) / (hi - lo), 0, 1)
         out[i] = np.where(usable, s, 0)
     return out
 
