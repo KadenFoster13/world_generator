@@ -137,9 +137,12 @@ Tropical root crops are frost-tender: their suitability fades from full at a col
 
 `worldgen.ClimateHistory(world).at(year)` gives the temperature change and rainfall factor per
 cell, rain added by the early-Holocene monsoon (`extra_rain_mm`, from 1.6.14: up to 400 mm a
-year around 19 degrees north until ~3000 BCE, the "green Sahara"), sea level, droughts and
+year around 19 degrees north until ~3000 BCE, the "green Sahara"), the flood factor (1.6.17: rivers
+fail with abrupt droughts), sea level, droughts and
 volcanic cooling for any simulation year (year 0 = about 10,000 BCE). See
-`worldgen/climate_history.py`.
+`worldgen/climate_history.py`. Two dated northern-hemisphere events (1.6.17), on every world: the
+8.2 ka event (~6250-6100 BCE: up to 1.5 C colder toward the pole, rain x0.8 at 20-45 N) and the
+4.2 ka megadrought (~2200-1900 BCE: rain and river floods x0.7 at 20-45 N).
 
 ## Versions
 

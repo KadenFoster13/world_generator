@@ -44,6 +44,20 @@ MONSOON_PEAK_MM = 400.0   # most extra rain a year, at ~19 degrees north
 MONSOON_LAT = 19.0        # centre of the band, degrees north
 MONSOON_WIDTH = 6.5       # its width (Gaussian), degrees
 
+# Abrupt events shared by the whole northern hemisphere (Earth's dates; every world follows
+# Earth's Holocene timeline): (start, end, cooling C, rainfall factor, latitude band).
+# The 8.2 ka event: a glacial lake (Agassiz) drained into the Atlantic, ~6200 BCE, ~150 years
+# colder and drier (Near Eastern sites abandoned, farmers dispersing into Europe). The 4.2 ka
+# event: a megadrought ~2200-1900 BCE from the Mediterranean to China (the fall of Akkad,
+# the end of Egypt's Old Kingdom with low Nile floods, the Indus cities' decline, the
+# Longshan towns' collapse). Rain falls to the factor inside the band, ramping in and out
+# over EVENT_RAMP years; floods (fed by rain upstream) fall with it.
+EVENTS = (
+    (3750, 3900, 1.5, 0.8, (20.0, 45.0)),
+    (7800, 8100, 0.3, 0.7, (20.0, 45.0)),
+)
+EVENT_RAMP = 30.0
+
 PATTERNS = 4             # independent regional patterns of warm/cold and wet/dry
 DROUGHTS_PER_1000_YEARS = 3.0
 VOLCANIC_WINTERS_PER_1000_YEARS = 8.0
@@ -63,6 +77,7 @@ class ClimateState:
     precip_factor: np.ndarray     # multiply world.precip_mm by this
     sea_level_m: float
     extra_rain_mm: np.ndarray     # rain added this year, mm (the early-Holocene monsoon)
+    flood_factor: np.ndarray      # river floods this year x (abrupt droughts: low floods)
     droughts: list                # (start, end, lat, lon, radius_km, severity) active this year
     volcanic: float               # cooling from volcanic eruptions this year, C
 
@@ -104,6 +119,9 @@ class ClimateHistory:
                                for _ in range(rng.poisson(VOLCANIC_WINTERS_PER_1000_YEARS * span / 1000)))
         self._xyz = np.stack(xyz, axis=-1)
         lat = np.asarray(grid.lat, np.float32)
+        self.event_bands = [np.clip(np.minimum((lat - lo) / 5 + 1, (hi - lat) / 5 + 1), 0, 1).astype(np.float32)
+                            for _, _, _, _, (lo, hi) in EVENTS]
+        self.north = np.clip(lat / 30, 0, 1).astype(np.float32)
         self.monsoon_band = np.where(world.ocean, 0.0, MONSOON_PEAK_MM * np.exp(
             -((lat - MONSOON_LAT) / MONSOON_WIDTH) ** 2)).astype(np.float32)
 
@@ -113,6 +131,11 @@ class ClimateHistory:
         t = float(np.interp(year, years, temps))
         t += sum(a * np.sin(2 * np.pi * year / p + ph) for p, a, ph in self.global_cycles)
         return t - self.volcanic_cooling(year)
+
+    def event_strength(self, k, year):
+        """How strongly abrupt event k is under way in `year` (0..1)."""
+        start, end = EVENTS[k][0], EVENTS[k][1]
+        return float(np.clip(min((year - start) / EVENT_RAMP, (end - year) / EVENT_RAMP), 0, 1))
 
     def monsoon(self, year):
         """Strength of the early-Holocene monsoon in `year` (0..1)."""
@@ -156,6 +179,14 @@ class ClimateHistory:
         wr = np.array([0.12 * self._weight(k + PATTERNS, year) for k in range(PATTERNS)], np.float32)
         temp = g * self.polar_amplification + (wt @ self._temp_stack).reshape(shape)
         precip = np.exp((wr @ self._rain_stack).reshape(shape) + np.float32(0.03 * g))
+        flood = np.ones(shape, np.float32)
+        for k, (_, _, cooling, rain, _) in enumerate(EVENTS):
+            w = self.event_strength(k, year)
+            if w > 0:
+                temp = temp - cooling * w * self.north * self.polar_amplification
+                cut = 1 - (1 - rain) * w * self.event_bands[k]
+                precip = precip * cut
+                flood = flood * cut
         active = [d for d in self.droughts if d[0] <= year < d[1]]
         for start, end, lat, lon, radius_km, severity in active:
             ramp = min(1.0, (year - start) / 15, (end - year) / 15)   # builds up and fades
@@ -163,4 +194,5 @@ class ClimateHistory:
         return ClimateState(year=year, global_temperature_c=g, temperature_offset_c=temp.astype(np.float32),
                             precip_factor=precip.astype(np.float32), sea_level_m=sea_level_m(year),
                             extra_rain_mm=(self.monsoon(year) * self.monsoon_band).astype(np.float32),
+                            flood_factor=flood,
                             droughts=active, volcanic=self.volcanic_cooling(year))
