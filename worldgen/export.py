@@ -45,6 +45,7 @@ FIELDS = {
     "driest_month_mm": ("mm", "rain in the driest month"),
     "rain_seasonality": ("0..1", "0 = rain all year, 1 = all rain in one season"),
     "winter_rain": ("0..1", "share of the rain in the colder half of the year (Mediterranean high, monsoon low)"),
+    "flood_summer": ("0..1", "share of a river's water that fell in the warm half of the year upstream (when it floods)"),
     "warm_months": ("months", "months warmer than 5 C"),
     "growing_months": ("months", "months both warm (>5 C) and wet (>40 mm) enough for crops without irrigation"),
     "biome": ("index", "index into metadata['biomes']"),

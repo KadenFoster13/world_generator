@@ -164,6 +164,7 @@ class World:
     driest_month_mm: np.ndarray = None
     rain_seasonality: np.ndarray = None
     winter_rain: np.ndarray = None
+    flood_summer: np.ndarray = None  # share of a river's water that comes from warm-half rain upstream
     warm_months: np.ndarray = None
     growing_months: np.ndarray = None
     # --- rivers on cell edges: "_east" = edge to the cell on the right, "_south" = below
@@ -1023,6 +1024,25 @@ def _rivers(receiver, order, ocean, closed, precip, temperature, grid, cfg, infl
     return discharge, catchment
 
 
+def _flood_summer(receiver, order, ocean, closed, precip, temperature, grid, cfg, runoff, summer_rain):
+    """0..1 per pixel: the share of the water passing it that fell in the warm half of the
+    year upstream, so when its flood comes. The Nile's water is the Ethiopian highlands'
+    summer monsoon: it floods in late summer, after the harvest, soaks the basins and drains
+    away, flushing salt (Egypt farmed its floodplain for 5,000 years without salting it). The
+    Tigris and Euphrates are Anatolia's winter rain and snow: they flood in spring, with the
+    crops in the field, so farmers kept the flood out and watered by canal, and salt built up."""
+    px_area = hydrology.pixel_area_m2(grid.lat, grid.equivalent_width)
+    if runoff is None:
+        runoff = hydrology.runoff_mm(precip, temperature, cfg)
+    local = np.where(ocean, 0.0, np.maximum(runoff, 0) / 1000 * px_area / hydrology.SECONDS_PER_YEAR)
+    recv = np.where(receiver >= 0, receiver, np.arange(receiver.size))
+    passes = ~(closed.ravel() & ~closed.ravel()[recv])
+    total = hydrology.accumulate(local, receiver, order, passes)
+    summer = np.clip(summer_rain, 0, 1)
+    warm = hydrology.accumulate(local * summer, receiver, order, passes)
+    return np.where(total > 0, warm / np.maximum(total, 1e-12), summer).astype(np.float32)
+
+
 def _elevation_scale(raw, cos_lat, cfg):
     """Sea level (so that `land_fraction` of the globe is land) and the raw heights that
     map to the tallest peak and deepest trench."""
@@ -1259,6 +1279,12 @@ def apply_climate(terrain: Terrain, cfg: WorldConfig) -> World:
         lake = salt_flat = closed = np.zeros(ocean.shape, bool)
         lake_level = np.full(ocean.shape, np.nan)
     discharge, catchment = _rivers(receiver, order, ocean, closed, precip, temperature, grid, cfg, runoff=runoff)
+    summer_rain = seasons.pop("summer_rain", None)      # Earth: the calendar's summer half
+    if summer_rain is None and seasons.get("winter_rain") is not None:
+        summer_rain = 1 - seasons["winter_rain"]        # generated worlds: seasons by the calendar already
+    if summer_rain is not None:
+        seasons["flood_summer"] = _flood_summer(receiver, order, ocean, closed, precip, temperature, grid, cfg,
+                                                runoff, summer_rain)
     # A river needs both enough water and enough land draining into it; a single very
     # wet hillside makes a lot of water but isn't a river yet.
     stream = (catchment >= cfg.river_min_catchment_km2) & ~ocean & ~lake

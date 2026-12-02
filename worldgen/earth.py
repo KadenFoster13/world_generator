@@ -309,10 +309,17 @@ def earth_climate(grid, elevation_m, lapse_c_per_km, growing_temp_c, growing_rai
     warm = np.clip((temps - growing_temp_c) / 3 + 0.5, 0, 1)            # per month, 0..1
     cold_half = np.argsort(temps, axis=0)[:6]                          # the six coldest months
     winter_rain = np.take_along_axis(rains, cold_half, axis=0).sum(axis=0) / np.maximum(precip, 1e-6)
+    # Rain in the calendar's summer half (April-September north of the equator, October-March
+    # south of it), for when rivers flood: a monsoon's rainy months are often cooler than
+    # the dry heat before them, so the coldest-half share calls Ethiopia's summer rain winter.
+    north = np.arange(12)[:, None, None] if rains.ndim == 3 else np.arange(12)[:, None]
+    summer_months = np.where(lat >= 0, (north >= 3) & (north <= 8), (north <= 2) | (north >= 9))
+    summer_rain = (rains * summer_months).sum(axis=0) / np.maximum(precip, 1e-6)
     wet, runoff = _water_balance(temps, rains, growing_rain_mm)
     seasons = dict(warmest_month_c=temps.max(axis=0), coldest_month_c=temps.min(axis=0),
                    wettest_month_mm=rains.max(axis=0), driest_month_mm=rains.min(axis=0),
-                   rain_seasonality=seasonality, winter_rain=winter_rain, warm_months=warm.sum(axis=0),
+                   rain_seasonality=seasonality, winter_rain=winter_rain, summer_rain=summer_rain,
+                   warm_months=warm.sum(axis=0),
                    growing_months=np.minimum(warm, wet).sum(axis=0),
                    runoff_mm=runoff)    # taken out by the generator for its rivers
     return temperature, precip, seasons

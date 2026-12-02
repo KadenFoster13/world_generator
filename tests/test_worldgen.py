@@ -62,7 +62,7 @@ class GenerationTests(unittest.TestCase):
             self.assertLess(swing[tropics].mean(), swing[poles].mean())
         self.assertTrue(((w.growing_months >= 0) & (w.growing_months <= 12)).all())
         for name in ("soil_fertility", "arable", "fresh_water", "timber", "ore", "harbour",
-                     "floodplain", "irrigable"):
+                     "floodplain", "irrigable", "flood_summer"):
             v = getattr(w, name)
             self.assertTrue(((v >= 0) & (v <= 1)).all(), name)
         self.assertTrue((w.irrigable >= w.floodplain).all())       # floodplains are irrigable too
