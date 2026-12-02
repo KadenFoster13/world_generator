@@ -35,6 +35,7 @@ class Species:
     needs_water: bool = False # needs rivers, lakes or wetland nearby (rice, dates)
     biomes: tuple = ()        # biomes it lives in (empty = any land biome)
     frost: tuple = ()         # frost-tender: (coldest-month C where it dies out, where it thrives)
+    winter: tuple = ()        # also a winter crop: (coldest-month C range) where the year is too hot
     difficulty: float = 1.0   # how hard to domesticate (1 = easy, 3 = very slow)
     chance: float = 0.6       # chance a large landmass has it at all
     homelands: tuple = (1, 2) # number of native homeland areas on a landmass that has it
@@ -46,8 +47,10 @@ class Species:
 _OPEN = ("Grassland", "Savanna", "Scrubland", "Temperate forest", "Tropical dry forest")
 SPECIES = (
     # Crops
+    # Sown in autumn and reaped in spring, wheat and barley are also the winter crops of hot,
+    # dry lands with mild winters (Egypt, Mesopotamia, the Indus and the Ganges: the rabi).
     Species("temperate_grain", "wild grain (wheat/barley-like)", "crop", (8, 20), 6, (250, 900), 4,
-            difficulty=1.0, chance=0.55, uses=("food", "fodder"), food=1.0),
+            difficulty=1.0, chance=0.55, uses=("food", "fodder"), food=1.0, winter=(4, 17)),
     Species("cold_grain", "hardy grain (rye/oat-like)", "crop", (2, 12), 5, (300, 1000), 3,
             difficulty=1.4, chance=0.5, uses=("food", "fodder"), food=0.8),
     Species("wet_grain", "wetland grain (rice-like)", "crop", (18, 29), 4, (1000, 3000), 6,
@@ -94,6 +97,12 @@ SPECIES = (
     Species("fowl", "wild fowl (chicken-like)", "animal", (16, 30), 5, (800, 3000), 0,
             biomes=("Tropical dry forest", "Tropical rainforest", "Savanna", "Temperate forest"),
             difficulty=0.8, chance=0.5, reach_km=2000, uses=("meat", "eggs"), food=0.4),
+    # Small-seeded summer grains of dry country (foxtail and broomcorn millet): quick to
+    # ripen in a short, hot, rainy summer, but sparse, tiny-seeded wild stands, so slower to
+    # tame than wheat and barley (millet cultivation in north China ~8000 BCE, a village
+    # staple ~6500) and yielding less. (Added last so earlier species keep their bits.)
+    Species("millet", "small grain (millet-like)", "crop", (6, 20), 6, (250, 900), 3,
+            difficulty=1.6, chance=0.45, homelands=(1, 1), uses=("food", "fodder"), food=0.85),
 )
 SPECIES_KEYS = tuple(s.key for s in SPECIES)
 
@@ -114,6 +123,10 @@ def species_suitability(world):
     out = np.zeros((len(SPECIES),) + world.ocean.shape, np.float32)
     for i, sp in enumerate(SPECIES):
         s = _band(world.temperature_c, sp.temp[0], sp.temp[1], sp.temp_tolerance)
+        cold = getattr(world, "coldest_month_c", None)
+        if sp.winter and cold is not None:   # too hot a year, but a mild winter to grow in
+            s = np.maximum(s, np.where(world.temperature_c > sp.temp[1],
+                                       _band(cold, sp.winter[0], sp.winter[1], 4.0), 0))
         s *= _band(log_p, np.log(sp.precip[0]), np.log(sp.precip[1]), 0.6)
         s *= _band(world.elevation_m, sp.elevation[0], sp.elevation[1], 400)
         if sp.min_growing:

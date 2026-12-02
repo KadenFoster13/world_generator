@@ -128,10 +128,13 @@ Index into the first axis of `species_suitability` and `species_native`.
 | 14 | wild camel (`camel`) | animal | pack, riding, milk, war | 2.0 | 0.4 |
 | 15 | wild highland camelid (llama-like) (`llama`) | animal | pack, wool, meat | 1.5 | 0.4 |
 | 16 | wild fowl (chicken-like) (`fowl`) | animal | meat, eggs | 0.8 | 0.4 |
+| 17 | small grain (millet-like) (`millet`) | crop | food, fodder | 1.6 | 0.85 |
 
 Cattle and pigs live in temperate rainforest too (southern China, southern Japan), from 1.6.8.
 Maize-like grain feeds 1.5x a wheat-like one (1.3 before 1.6.9): far more grain per field and per seed sown.
 Millet/sorghum-like grain is slower to tame (difficulty 2.0, 1.1 before 1.6.15): wild sorghum was harvested ~3,000 years before tamed forms appear.
+Wheat/barley-like grain is also a winter crop from 1.7.1: where the year is warmer than its range but the coldest month is 4-17 C (fading to 21 C), it suits as by that month, so it grows in Egypt, Mesopotamia, the Indus and the Ganges as it did on Earth (sown in autumn, reaped in spring).
+Small millet-like grain is its own species from 1.7.0 (before, millet was the wheat-like grain's homeland in north China): sparse, tiny-seeded wild stands make it slower to tame (difficulty 1.6) and it yields less (0.85); on Earth its homeland is the middle Yellow River. It is last in the list, so earlier species keep their index.
 Tropical root crops are frost-tender: their suitability fades from full at a coldest month of 15 C to none at 10 C (1.6.16), so they don't grow in the Pampas or the American South.
 
 ## Climate over time

@@ -18,9 +18,11 @@ resource publications for ore regions. Corrections welcome.
 
 # -------------------------------------------------------------- wild species
 HOMELANDS = {
-    # wild einkorn, emmer and barley: the Fertile Crescent; foxtail and broomcorn millet: the
-    # middle Yellow River (a temperate dry-country grain like wheat, tamed there ~8000 BCE)
-    "temperate_grain": [(37.0, 40.0, 450), (34.0, 46.5, 350), (32.5, 36.0, 250), (35.0, 111.0, 400)],
+    # wild einkorn, emmer and barley: the Fertile Crescent
+    "temperate_grain": [(37.0, 40.0, 450), (34.0, 46.5, 350), (32.5, 36.0, 250)],
+    # foxtail and broomcorn millet: the middle Yellow River and the hills north of it
+    # (cultivated there ~8000 BCE, a staple by ~6500)
+    "millet": [(35.0, 111.0, 400), (38.0, 114.0, 300)],
     # wild rye and oats: eastern Anatolia, Transcaucasia and northwest Iran (they reached
     # Europe and the steppe later, as weeds in wheat fields, and were tamed there as such)
     "cold_grain": [(39.5, 42.0, 450), (41.0, 45.5, 300)],
@@ -71,7 +73,7 @@ HOMELANDS = {
 # did range from Spain to China and stay wide: who tamed them is decided by who farmed.)
 REACH_KM = {
     "temperate_grain": 350, "cold_grain": 200, "wet_grain": 600, "slow_grain": 250, "highland_tuber": 900,
-    "legume": 400, "tropical_tuber": 700,
+    "legume": 400, "tropical_tuber": 700, "millet": 500,
     "sheep_goat": 450, "horse": 2500, "camel": 1800, "llama": 1400, "fowl": 1500,
 }
 
