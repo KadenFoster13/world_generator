@@ -203,6 +203,11 @@ class World:
     coal: np.ndarray = None
     oil: np.ndarray = None
     saltpeter: np.ndarray = None
+    spices: np.ndarray = None       # (1.8) trade goods, 0..1: see nature.goods_fields and DATA.md
+    incense: np.ndarray = None
+    ivory: np.ndarray = None
+    furs: np.ndarray = None
+    amber: np.ndarray = None
     malaria: np.ndarray = None
     tsetse: np.ndarray = None
     wind_east: np.ndarray = None

@@ -103,6 +103,10 @@ SPECIES = (
     # staple ~6500) and yielding less. (Added last so earlier species keep their bits.)
     Species("millet", "small grain (millet-like)", "crop", (6, 20), 6, (250, 900), 3,
             difficulty=1.6, chance=0.45, homelands=(1, 1), uses=("food", "fodder"), food=0.85),
+    # The silk moth, fed on mulberry leaves by farmers: silk, not food (1.8).
+    Species("silkworm", "silk moth (silkworm-like)", "animal", (8, 24), 6, (500, 1800), 0,
+            biomes=("Temperate forest", "Temperate rainforest", "Tropical dry forest"),
+            difficulty=1.5, chance=0.3, homelands=(1, 1), reach_km=800, uses=("silk",), food=0.0),
 )
 SPECIES_KEYS = tuple(s.key for s in SPECIES)
 
@@ -377,6 +381,56 @@ def _earth_ores(grid, places, patchiness):
     return out * (0.6 + 0.4 * patchiness)
 
 
+# -------------------------------------------------------------- trade goods
+GOODS = ("spices", "incense", "ivory", "furs", "amber")
+
+
+def goods_fields(world):
+    """Where valuable goods come from (0..1 on land): spices from hot, very wet lands (most on
+    islands and coasts), incense from hot, dry country near the sea, ivory from elephant
+    country (tropical savanna and forest), furs from the northern forests, amber from cool
+    shores near old forests. Each in patches; on Earth its real regions (earth_data.GOODS)."""
+    cfg, grid = world.cfg, world.grid
+    land = ~world.ocean & ~world.lake
+    t, p = world.temperature_c, world.precip_mm
+    noise = [Perlin3(cfg.seed * 7919 + 777777 + k * 104729) for k in range(len(GOODS))]
+    xyz = grid.xyz
+    kpp = grid.km_per_px
+    d = world.dist_to_coast_km if world.dist_to_coast_km is not None else np.zeros(t.shape)
+    near_sea = smoothstep(max(400.0, 3 * kpp), kpp, d)          # within a few hundred km (or cells) of the sea
+    shore = smoothstep(2 * kpp, kpp, d)                          # the coast itself
+    biome = world.biome
+    forest = np.isin(biome, [BIOME_ID[b] for b in ("Boreal forest", "Temperate forest", "Temperate rainforest")])
+    boreal = biome == BIOME_ID["Boreal forest"]
+    tropic_open = np.isin(biome, [BIOME_ID[b] for b in ("Savanna", "Tropical dry forest", "Tropical rainforest")])
+
+    def patches(k, freq, lo, hi):
+        return smoothstep(lo, hi, fbm(noise[k], xyz, freq, 4))
+
+    climate = {
+        "spices": smoothstep(22, 26, t) * smoothstep(1500, 2500, p) * (0.4 + 0.6 * near_sea),
+        "incense": smoothstep(19, 24, t) * smoothstep(20, 80, p) * (1 - smoothstep(550, 900, p))
+                   * smoothstep(0, 400, np.maximum(world.elevation_m, 0)) * smoothstep(max(700.0, 6 * kpp), kpp, d),
+        "ivory": smoothstep(20, 24, t) * smoothstep(400, 900, p) * tropic_open,
+        "furs": np.clip(boreal + 0.5 * (forest & (t < 6)), 0, 1) * smoothstep(-15, -5, t),
+        "amber": smoothstep(0, 4, t) * (1 - smoothstep(10, 14, t)) * shore
+                 * np.clip(2 * blur(forest.astype(np.float32), 200 / kpp, grid.wraps), 0, 1),
+    }
+    rarity = {"spices": (6, 0.2, 0.6), "incense": (6, -0.1, 0.35), "ivory": (3, -0.3, 0.2),
+              "furs": (3, -0.4, 0.1), "amber": (8, 0.35, 0.7)}
+    out = {}
+    earth = is_earth(cfg)
+    for k, name in enumerate(GOODS):
+        freq, lo, hi = rarity[name]
+        value = np.clip(climate[name], 0, 1) * patches(k, freq, lo, hi)
+        if earth:   # Earth: the real source regions, plus a damped copy of the climate's
+            from .earth_data import GOODS as EARTH_GOODS
+            value = np.maximum(_earth_ores(grid, EARTH_GOODS[name], patches(k, freq * 3, -0.6, 0.4)),
+                               MINERAL_DAMPING * value)
+        out[name] = np.where(land, np.clip(value, 0, 1), 0.0).astype(np.float32)
+    return out
+
+
 # ------------------------------------------------------------------ disease
 def disease_fields(elevation_m, ocean, lake, temperature, precip, wetland, warmest):
     """Disease environments (0..1) on land."""
@@ -442,6 +496,8 @@ def add_cell_nature(world, env):
         setattr(world, name, value)
     for name, value in disease_fields(world.elevation_m, world.ocean, world.lake, world.temperature_c,
                                       world.precip_mm, world.wetland, world.warmest_month_c).items():
+        setattr(world, name, value)
+    for name, value in goods_fields(world).items():
         setattr(world, name, value)
     from .earth import is_earth
     if is_earth(cfg):

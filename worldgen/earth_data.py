@@ -71,9 +71,12 @@ HOMELANDS = {
 # eastern Anatolia, the Caucasus and Iran; wild mouflon and bezoar goats from Anatolia to the
 # Zagros and the Iranian plateau, not on the open steppe or in Europe. Wild cattle and boar
 # did range from Spain to China and stay wide: who tamed them is decided by who farmed.)
+# The silk moth: north and central China (1.8).
+HOMELANDS["silkworm"] = [(34.0, 113.0, 500)]
+
 REACH_KM = {
     "temperate_grain": 350, "cold_grain": 200, "wet_grain": 600, "slow_grain": 250, "highland_tuber": 900,
-    "legume": 400, "tropical_tuber": 700, "millet": 500,
+    "legume": 400, "tropical_tuber": 700, "millet": 500, "silkworm": 600,
     "sheep_goat": 450, "horse": 2500, "camel": 1800, "llama": 1400, "fowl": 1500,
 }
 
@@ -269,4 +272,27 @@ GORGES = {
                (31.84, 47.15, 8), (31.0, 47.43, 3)],
     "St Lawrence": [(44.2, -76.5, 74), (45.0, -74.7, 50), (45.5, -73.5, 10), (46.35, -72.5, 5),
                     (46.8, -71.2, 2), (47.5, -70.0, 0)],
+}
+
+
+# ------------------------------------------------------------- trade goods
+# Where Earth's valuable goods came from (1.8): [(lat, lon, radius_km, richness)].
+GOODS = {
+    "spices": [(-1.0, 128.0, 400, 1.0),      # the Moluccas (cloves)
+               (-4.5, 130.0, 200, 1.0),      # the Banda islands (nutmeg, mace)
+               (11.0, 76.0, 350, 0.9),       # Malabar (pepper, cardamom)
+               (7.5, 80.7, 250, 0.9),        # Sri Lanka (cinnamon)
+               (-2.0, 103.0, 500, 0.6)],     # Sumatra (pepper)
+    "incense": [(16.5, 50.0, 450, 1.0),      # Dhofar and the Hadramawt (frankincense, myrrh)
+                (10.0, 47.0, 450, 0.9)],     # the Horn (Punt)
+    "ivory": [(0.0, 30.0, 2500, 0.9),        # Africa's savannas and forests
+              (8.0, -5.0, 1200, 0.7),
+              (20.0, 80.0, 1200, 0.6),       # India
+              (15.0, 102.0, 900, 0.6)],      # mainland Southeast Asia
+    "furs": [(60.0, 60.0, 2000, 1.0),        # the Russian and Siberian forests
+             (60.0, 100.0, 2000, 1.0),
+             (55.0, -95.0, 2000, 1.0),       # Canada
+             (64.0, 20.0, 700, 0.7)],        # Scandinavia
+    "amber": [(55.5, 20.0, 400, 1.0),        # the Baltic shore
+              (56.0, 8.0, 200, 0.5)],        # Jutland
 }
