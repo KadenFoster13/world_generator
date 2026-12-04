@@ -111,6 +111,16 @@ def land_fields(cfg, grid, elevation_m, ocean, lake, salt_flat, biome, temperatu
             w = _disc(grid, lat, lon, radius_km)
             fertility = fertility + (value - fertility) * w
     fertility = fertility + 0.25 * volcanic                # volcanic soils are rich
+    # Young volcanic soil, renewed by fresh ash as a floodplain is by silt (generated worlds:
+    # island arcs, coastal collision ranges and hotspots; Earth: its real volcanic soils).
+    if is_earth(cfg):
+        from .earth_data import VOLCANIC_SOILS
+        volcanic_soil = np.zeros(land.shape)
+        for lat, lon, radius_km, value in VOLCANIC_SOILS:
+            volcanic_soil = np.maximum(volcanic_soil, value * _disc(grid, lat, lon, radius_km))
+    else:   # only the cores of volcanic belts: young ash soils are ~1% of Earth's land
+        volcanic_soil = np.clip((volcanic - 0.7) / 0.3, 0, 1)
+    volcanic_soil = np.where(land & (temperature > -10), volcanic_soil, 0.0)
     fertility = fertility * np.clip(1 - slope / 80, 0.1, 1)
     # Each flood lays down fresh silt, so a floodplain's soil is rich whatever the climate
     # around it. In a desert the floodplain is all the farmland there is (the Nile, the
@@ -169,7 +179,7 @@ def land_fields(cfg, grid, elevation_m, ocean, lake, salt_flat, biome, temperatu
     movement = np.where(water, np.inf, movement)
 
     return dict(slope_m_per_km=slope, soil_fertility=fertility, arable=arable, fresh_water=fresh,
-                floodplain=floodplain, irrigable=irrigable,
+                floodplain=floodplain, irrigable=irrigable, volcanic_soil=volcanic_soil,
                 timber=timber, ore=ore, salt=salt, fish=fish, coastal=coastal,
                 dist_to_coast_km=dist_to_coast, harbour=harbour, movement_cost=movement,
                 wetland=wetland, permafrost=permafrost)

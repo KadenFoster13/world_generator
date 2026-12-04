@@ -71,6 +71,7 @@ FIELDS = {
     "fresh_water": ("0..1", "access to fresh water (rivers, lakes, rainfall)"),
     "floodplain": ("0..1", "flat land a big river floods every year: farmable on the receding flood without rain or canals"),
     "irrigable": ("0..1", "land canals could water from a river or lake (includes floodplain)"),
+    "volcanic_soil": ("0..1", "young volcanic soil, renewed by fresh ash as a floodplain is by silt (1.9)"),
     "timber": ("0..1", "usable wood"),
     "ore": ("0..1", "likelihood of metal ores (mountain belts, active or ancient)"),
     "salt": ("0..1", "salt from dry lake beds and coastal salt pans"),

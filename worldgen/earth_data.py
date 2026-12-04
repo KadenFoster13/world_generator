@@ -120,6 +120,37 @@ SOILS = [
     (37.0, 139.5, 400, 0.75),   # Kanto and southern Tohoku (volcanic ash)
 ]
 
+# Earth's young volcanic soils: [(lat, lon, radius_km, strength 0..1)], the strongest disc
+# wins. Fresh ash renews these soils as river silt does a floodplain, so they were farmed
+# year after year and carried some of the densest farming anywhere (Java and Bali's sawah,
+# the Basin of Mexico, the Rwandan highlands, Campania, the Kanto plain).
+VOLCANIC_SOILS = [
+    (-7.3, 110.0, 350, 1.0),    # central Java
+    (-6.9, 107.5, 220, 1.0),    # west Java
+    (-7.8, 112.8, 220, 1.0),    # east Java
+    (-8.4, 115.8, 180, 1.0),    # Bali and Lombok
+    (-0.5, 100.5, 300, 0.6),    # Sumatra's Padang highlands
+    (2.5, 98.8, 200, 0.7),      # Lake Toba and the Batak highlands
+    (15.5, 120.8, 250, 0.7),    # central Luzon
+    (10.3, 123.0, 250, 0.6),    # Negros and the Visayas
+    (1.2, 124.8, 120, 0.7),     # Minahasa (north Sulawesi)
+    (19.3, -99.0, 380, 1.0),    # the Trans-Mexican volcanic belt (Basin of Mexico, Puebla, Michoacan)
+    (14.3, -90.0, 280, 1.0),    # Guatemalan and Salvadoran highlands
+    (11.5, -85.8, 250, 0.8),    # Nicaragua and Costa Rica's central valley
+    (-1.0, -78.5, 250, 0.8),    # Ecuador's highland basins
+    (4.5, -75.5, 250, 0.6),     # Colombia's central cordillera
+    (9.0, 39.0, 450, 0.6),      # the Ethiopian highlands
+    (-2.0, 29.5, 250, 0.8),     # Kivu, Rwanda and Burundi
+    (5.5, 10.3, 200, 0.6),      # Mount Cameroon and the Bamenda highlands
+    (-1.0, 37.0, 250, 0.5),     # Mount Kenya and Kilimanjaro's slopes
+    (32.8, 130.8, 200, 0.8),    # Kyushu
+    (36.0, 139.5, 200, 0.8),    # the Kanto plain
+    (40.8, 14.4, 100, 0.9),     # Campania (Vesuvius)
+    (37.7, 15.0, 70, 0.8),      # Etna
+    (19.8, -155.5, 200, 1.0),   # Hawaii
+    (-38.5, 176.0, 250, 0.6),   # New Zealand's North Island
+]
+
 # Earth's humid grasslands, kept open by fire and grazing where the rain would grow forest
 # (the climate alone makes them temperate forest): [(lat, lon, radius_km), ...]. Within
 # the radius, forest and savanna become grassland.

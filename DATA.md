@@ -45,6 +45,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `fresh_water` | 0..1 | access to fresh water (rivers, lakes, rainfall) |
 | `floodplain` | 0..1 | flat land a big river floods every year: farmable on the receding flood without rain or canals (1.4) |
 | `irrigable` | 0..1 | land canals could water from a river or lake; includes floodplain (1.4) |
+| `volcanic_soil` | 0..1 | young volcanic soil, renewed by fresh ash as a floodplain is by silt: generated worlds from island arcs, coastal collision ranges and hotspots; Earth from its real volcanic soils (`earth_data.VOLCANIC_SOILS`: Java and Bali, Sumatra and Luzon, the Trans-Mexican belt and Central America, Ecuador, Ethiopia, Rwanda, Cameroon, Kyushu and Kanto, Campania, Hawaii, New Zealand), 1.9 |
 | `timber` | 0..1 | usable wood |
 | `ore` | 0..1 | likelihood of metal ores (mountain belts, active or ancient) |
 | `salt` | 0..1 | salt from dry lake beds and coastal salt pans |
