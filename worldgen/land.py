@@ -178,11 +178,18 @@ def land_fields(cfg, grid, elevation_m, ocean, lake, salt_flat, biome, temperatu
     movement = np.where(elevation_m > 3000, movement * 1.5, movement)
     movement = np.where(water, np.inf, movement)
 
+    # --- straits narrower than a cell, which the grid shows as land (Earth only for now)
+    if is_earth(cfg):
+        from .earth import earth_straits
+        strait_km = earth_straits(grid, ocean | lake)
+    else:
+        strait_km = np.zeros(land.shape)
+
     return dict(slope_m_per_km=slope, soil_fertility=fertility, arable=arable, fresh_water=fresh,
                 floodplain=floodplain, irrigable=irrigable, volcanic_soil=volcanic_soil,
                 timber=timber, ore=ore, salt=salt, fish=fish, coastal=coastal,
                 dist_to_coast_km=dist_to_coast, harbour=harbour, movement_cost=movement,
-                wetland=wetland, permafrost=permafrost)
+                wetland=wetland, permafrost=permafrost, strait_km=strait_km)
 
 
 def _touches(mask, wraps):

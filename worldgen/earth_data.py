@@ -305,6 +305,18 @@ GORGES = {
                     (46.8, -71.2, 2), (47.5, -70.0, 0)],
 }
 
+# Straits far narrower than a cell (1-30 km), which the grid shows as land closing off a
+# sea. Each: points along the channel from sea to sea (lat, lon), and its width in km. The
+# cells stay land, as a great river's banks do: people walk across, ships sail through
+# (the field `strait_km`).
+STRAITS = {
+    "Bosporus": ([(41.5, 29.05), (40.8, 29.05)], 1.5),
+    # The Sea of Marmara is land on a ~50 km grid too: one channel along it to the Dardanelles.
+    "Marmara and Dardanelles": ([(40.75, 28.9), (40.75, 26.3)], 2.0),
+    "Gibraltar": ([(35.95, -6.4), (35.95, -5.6), (36.0, -4.8)], 14.0),
+    "Bab-el-Mandeb": ([(13.2, 42.9), (12.6, 43.35), (12.2, 43.7)], 26.0),
+}
+
 
 # ------------------------------------------------------------- trade goods
 # Where Earth's valuable goods came from (1.8): [(lat, lon, radius_km, richness)].

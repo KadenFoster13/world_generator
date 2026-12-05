@@ -183,6 +183,7 @@ class World:
     floodplain: np.ndarray = None   # (1.4) flat land a big river floods each year, 0..1
     irrigable: np.ndarray = None    # (1.4) land canals could water from a river or lake, 0..1
     volcanic_soil: np.ndarray = None  # (1.9) young volcanic soil, renewed by ash as floodplains by silt, 0..1
+    strait_km: np.ndarray = None    # (1.9.2) width (km) of a sea strait through a land cell, 0 elsewhere
     timber: np.ndarray = None
     ore: np.ndarray = None
     salt: np.ndarray = None

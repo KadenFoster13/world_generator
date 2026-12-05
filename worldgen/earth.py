@@ -159,6 +159,33 @@ def carve_gorges(z, grid):
     return z
 
 
+def earth_straits(grid, ocean):
+    """Earth's narrow straits (earth_data.STRAITS) on a grid: the width (km) of the sea
+    channel through each land cell it crosses, 0 elsewhere. The cells stay land (people
+    cross the strait as they would a great river), and ships sail through them, joining
+    the seas the grid's land would close off. The path is of cells joined edge to edge."""
+    from .earth_data import STRAITS
+
+    out = np.zeros(ocean.shape)
+    for points, width_km in STRAITS.values():
+        prev = None
+        for (la0, lo0), (la1, lo1) in zip(points[:-1], points[1:]):
+            n = max(2, int(np.ceil(max(abs(la1 - la0), abs(lo1 - lo0)) / (0.25 * grid.dpp))))
+            for t in np.linspace(0, 1, n):
+                cell = _cell(grid, la0 + t * (la1 - la0), lo0 + t * (lo1 - lo0))
+                if cell is None:
+                    prev = None
+                    continue
+                path = [cell]
+                if prev is not None and prev[0] != cell[0] and prev[1] != cell[1]:   # diagonal step
+                    path.insert(0, (prev[0], cell[1]))
+                for c in path:
+                    if not ocean[c]:
+                        out[c] = max(out[c], width_km)
+                prev = cell
+    return out
+
+
 def earth_lakes(grid, elevation_m, ocean):
     """Earth's real lakes (earth_data.LAKES) on a grid. Each grows outward from the points
     along its length until it covers its real area, taking next whichever neighbouring
