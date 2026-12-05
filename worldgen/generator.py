@@ -1049,6 +1049,42 @@ def _flood_summer(receiver, order, ocean, closed, precip, temperature, grid, cfg
     return np.where(total > 0, warm / np.maximum(total, 1e-12), summer).astype(np.float32)
 
 
+def _spread_flood_timing(flood_summer, discharge, ocean, wraps, steps=3):
+    """Each pixel takes the flood timing of the biggest river within `steps` pixels (1.9.1).
+    A floodplain is flooded by its big river, not by the little water its own pixel gathers:
+    without this the Nile's banks and delta read a spring flood (~0-0.1) beside a channel at
+    ~0.8, and the Euphrates' plain whatever its side wadis bring."""
+    value = np.asarray(flood_summer, np.float64).copy()
+    flow = np.where(ocean, -1.0, np.asarray(discharge, np.float64))
+    for _ in range(steps):
+        best_v, best_f = value.copy(), flow.copy()
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy == 0 and dx == 0:
+                    continue
+                f = np.roll(flow, (dy, dx), axis=(0, 1)) if wraps else _shift_edge(flow, dy, dx, -1.0)
+                v = np.roll(value, (dy, dx), axis=(0, 1)) if wraps else _shift_edge(value, dy, dx, 0.0)
+                if wraps:   # rows do not wrap over the poles
+                    if dy == 1:
+                        f[0], v[0] = -1.0, 0.0
+                    elif dy == -1:
+                        f[-1], v[-1] = -1.0, 0.0
+                take = f > best_f
+                best_v = np.where(take, v, best_v)
+                best_f = np.where(take, f, best_f)
+        value, flow = np.where(ocean, value, best_v), np.where(ocean, flow, best_f)
+    return np.where(ocean, flood_summer, value).astype(np.float32)
+
+
+def _shift_edge(a, dy, dx, fill):
+    out = np.full_like(a, fill)
+    h, w = a.shape
+    ys = slice(max(dy, 0), h + min(dy, 0)); yd = slice(max(-dy, 0), h + min(-dy, 0))
+    xs = slice(max(dx, 0), w + min(dx, 0)); xd = slice(max(-dx, 0), w + min(-dx, 0))
+    out[ys, xs] = a[yd, xd]
+    return out
+
+
 def _elevation_scale(raw, cos_lat, cfg):
     """Sea level (so that `land_fraction` of the globe is land) and the raw heights that
     map to the tallest peak and deepest trench."""
@@ -1291,6 +1327,7 @@ def apply_climate(terrain: Terrain, cfg: WorldConfig) -> World:
     if summer_rain is not None:
         seasons["flood_summer"] = _flood_summer(receiver, order, ocean, closed, precip, temperature, grid, cfg,
                                                 runoff, summer_rain)
+        seasons["flood_summer"] = _spread_flood_timing(seasons["flood_summer"], discharge, ocean, grid.wraps)
     # A river needs both enough water and enough land draining into it; a single very
     # wet hillside makes a lot of water but isn't a river yet.
     stream = (catchment >= cfg.river_min_catchment_km2) & ~ocean & ~lake
