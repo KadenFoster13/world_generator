@@ -50,7 +50,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `timber` | 0..1 | usable wood |
 | `ore` | 0..1 | likelihood of metal ores (mountain belts, active or ancient) |
 | `salt` | 0..1 | salt from dry lake beds and coastal salt pans |
-| `fish` | 0..1 | fishing from shallow coastal seas and lakes |
+| `fish` | 0..1 | fishing: from the shallow shelf, plus how rich the sea is (upwelling and cold currents; Earth from `earth_data.RICH_SEAS` and `POOR_SEAS`, generated worlds from the upwelling of subtropical west coasts), and lakeshores (1.10) |
 | `coastal` | bool | land cell next to the sea |
 | `dist_to_coast_km` | km | distance to the coastline (land: to sea; sea: to land) |
 | `harbour` | 0..1 | natural harbour quality: sheltered water and river mouths (coastal cells) |

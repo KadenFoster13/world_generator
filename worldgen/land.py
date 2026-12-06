@@ -156,7 +156,26 @@ def land_fields(cfg, grid, elevation_m, ocean, lake, salt_flat, biome, temperatu
     salt = np.where(salt_flat, 1.0, 0.0)
     salt = np.maximum(salt, np.where(coastal & (precip < 350) & (temperature > 15), 0.6, 0.0))  # salt pans
     shelf = ocean & (elevation_m > -300)
-    fish = np.where(coastal, np.clip(blur(shelf.astype(float), 100 / kpp, grid.wraps) * 2, 0, 1), 0.0)
+    fish = np.clip(blur(shelf.astype(float), 100 / kpp, grid.wraps) * 2, 0, 1)
+    # How rich the sea is beyond its shelf (1.10): upwelling and cold currents (Earth: its
+    # real rich and poor seas; generated worlds: the upwelling of west coasts in the
+    # subtropics, where currents run toward the equator along the shore).
+    if is_earth(cfg):
+        from .earth_data import POOR_SEAS, RICH_SEAS
+        poor = np.ones(land.shape)
+        for la, lo, radius_km, factor in POOR_SEAS:
+            poor = np.minimum(poor, 1 - (1 - factor) * _disc(grid, la, lo, radius_km))
+        rich = np.zeros(land.shape)
+        for la, lo, radius_km, value in RICH_SEAS:
+            rich = np.maximum(rich, value * _disc(grid, la, lo, radius_km))
+        fish = fish * poor + rich
+    else:
+        west_coast = land & np.roll(ocean, 1, axis=1)          # sea to the west
+        alat = np.abs(grid.lat)
+        band_ = np.clip((alat - 10) / 6, 0, 1) * np.clip((44 - alat) / 8, 0, 1)
+        upwelling = blur(west_coast.astype(float), 150 / kpp, grid.wraps) * 3
+        fish = fish + 0.8 * np.clip(upwelling, 0, 1) * band_
+    fish = np.where(coastal, np.clip(fish, 0, 1), 0.0)
     fish = np.maximum(fish, np.where(land & _touches(lake, grid.wraps), 0.5, 0.0))
 
     # --- coasts and harbours

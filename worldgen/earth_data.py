@@ -124,6 +124,50 @@ SOILS = [
 # wins. Fresh ash renews these soils as river silt does a floodplain, so they were farmed
 # year after year and carried some of the densest farming anywhere (Java and Bali's sawah,
 # the Basin of Mexico, the Rwandan highlands, Campania, the Kanto plain).
+# How rich the sea is, beyond how much shallow shelf there is (1.10). Upwelling and cold
+# currents carry nutrients to the surface, so some deep-water coasts with narrow shelves
+# were the richest fishing on Earth (Japan where the Kuroshio meets the Oyashio, the
+# salmon and upwelling coast of the Pacific Northwest, California, Peru), while the
+# Mediterranean and the Red Sea, with plenty of shelf, are poor, clear seas.
+# RICH_SEAS: [(lat, lon, radius_km, richness 0..1)], added to the shelf's fish.
+RICH_SEAS = [
+    (39.0, 142.3, 400, 0.9),    # Sanriku and Tohoku's Pacific coast (the Oyashio meets the Kuroshio)
+    (43.5, 144.0, 450, 0.9),    # Hokkaido and the southern Sea of Okhotsk
+    (35.3, 140.4, 250, 0.7),    # Kanto and the Boso peninsula
+    (38.5, 139.0, 300, 0.5),    # Japan's Sea of Japan coast
+    (33.0, 131.0, 300, 0.5),    # Kyushu and the Inland Sea
+    (37.0, 129.6, 200, 0.4),    # Korea's east coast
+    (55.0, 157.0, 700, 0.9),    # Kamchatka and the Sea of Okhotsk
+    (57.0, -160.0, 900, 0.9),   # the Bering Sea, the Aleutians and the Alaska peninsula
+    (55.0, -133.0, 700, 1.0),   # southeast Alaska and British Columbia (salmon, herring, eulachon)
+    (47.0, -124.3, 350, 0.9),   # Washington and Oregon
+    (37.0, -122.5, 500, 0.8),   # California's upwelling coast
+    (29.0, -115.5, 400, 0.7),   # Baja California
+    (-12.0, -77.5, 800, 1.0),   # Peru (the Humboldt current: anchovy)
+    (-24.0, -70.7, 600, 0.9),   # northern Chile
+    (-36.5, -73.2, 400, 0.7),   # central Chile
+    (-25.0, 14.3, 800, 0.9),    # Namibia (the Benguela current)
+    (-32.5, 17.8, 300, 0.7),    # the western Cape
+    (23.5, -16.5, 700, 0.9),    # Mauritania and Western Sahara (the Canary current)
+    (31.0, -10.0, 350, 0.6),    # Atlantic Morocco
+    (17.5, 56.0, 500, 0.7),     # Oman and the Arabian Sea's summer upwelling
+    (10.5, 51.5, 400, 0.6),     # Somalia
+    (11.0, 75.3, 400, 0.6),     # India's Malabar coast
+    (66.0, 12.5, 700, 0.8),     # Norway (cod, herring)
+    (64.0, -19.0, 400, 0.8),    # Iceland
+    (46.5, -53.0, 600, 0.9),    # Newfoundland and the Grand Banks
+    (43.5, -68.5, 300, 0.7),    # the Gulf of Maine
+    (-45.0, -65.0, 700, 0.6),   # Patagonia
+]
+# POOR_SEAS: [(lat, lon, radius_km, factor)]: the shelf's fish scaled by this (clear,
+# nutrient-poor seas).
+POOR_SEAS = [
+    (35.0, 24.0, 1100, 0.5),    # the eastern Mediterranean
+    (39.0, 6.0, 800, 0.6),      # the western Mediterranean
+    (41.5, 16.5, 450, 0.7),     # the Adriatic and Ionian
+    (20.0, 38.5, 900, 0.5),     # the Red Sea
+]
+
 VOLCANIC_SOILS = [
     (-7.3, 110.0, 350, 1.0),    # central Java
     (-6.9, 107.5, 220, 1.0),    # west Java

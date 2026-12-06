@@ -76,7 +76,7 @@ FIELDS = {
     "timber": ("0..1", "usable wood"),
     "ore": ("0..1", "likelihood of metal ores (mountain belts, active or ancient)"),
     "salt": ("0..1", "salt from dry lake beds and coastal salt pans"),
-    "fish": ("0..1", "fishing from shallow coastal seas and lakes"),
+    "fish": ("0..1", "fishing from coastal seas (shelf, upwelling and rich currents) and lakes (1.10)"),
     # --- coasts and travel
     "coastal": ("bool", "land cell next to the sea"),
     "dist_to_coast_km": ("km", "distance to the coastline (land: to sea; sea: to land)"),
