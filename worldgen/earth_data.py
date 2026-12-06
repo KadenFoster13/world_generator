@@ -107,6 +107,13 @@ SOILS = [
     (36.0, 112.0, 650, 0.85),   # loess plateau and North China plain
     (26.5, 82.0, 650, 0.80),    # Indo-Gangetic alluvium
     (23.8, 88.6, 330, 0.80),    # the lower Ganges and the Bengal delta (alluvium, not leached uplands: 1.10.1)
+    # south India and Sri Lanka (1.10.2): red soils (alfisols) of middling fertility, not leached oxisols;
+    # the river deltas that fed the Cholas and the Andhra kingdoms are rich alluvium
+    (11.0, 78.3, 330, 0.60),    # Tamil Nadu's red soils
+    (14.0, 76.8, 380, 0.58),    # the Karnataka and Rayalaseema plateau
+    (8.3, 80.6, 160, 0.55),     # Sri Lanka's dry zone (reddish-brown earths)
+    (10.8, 79.3, 120, 0.80),    # the Kaveri delta
+    (16.5, 81.3, 160, 0.80),    # the Krishna and Godavari deltas
     (9.0, 39.0, 450, 0.75),     # Ethiopian highlands (volcanic)
     (19.3, -99.0, 400, 0.85),   # Trans-Mexican volcanic belt
     (14.5, -90.5, 300, 0.80),   # Guatemalan and Salvadoran volcanic highlands
