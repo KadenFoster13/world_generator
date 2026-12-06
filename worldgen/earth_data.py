@@ -106,6 +106,7 @@ SOILS = [
     (19.0, 76.0, 550, 0.80),    # Deccan black cotton soils (vertisols on the traps)
     (36.0, 112.0, 650, 0.85),   # loess plateau and North China plain
     (26.5, 82.0, 650, 0.80),    # Indo-Gangetic alluvium
+    (23.8, 88.6, 330, 0.80),    # the lower Ganges and the Bengal delta (alluvium, not leached uplands: 1.10.1)
     (9.0, 39.0, 450, 0.75),     # Ethiopian highlands (volcanic)
     (19.3, -99.0, 400, 0.85),   # Trans-Mexican volcanic belt
     (14.5, -90.5, 300, 0.80),   # Guatemalan and Salvadoran volcanic highlands
