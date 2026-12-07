@@ -6,6 +6,7 @@ them as facts about the land. Most are 0..1 scores; see DATA.md for every field.
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
+from . import hydrology
 from .generator import BIOME_ID, blur, distance_to, smoothstep
 
 # Natural soil fertility by biome (0..1). Grasslands have the deepest, richest soils;
@@ -50,14 +51,7 @@ def land_fields(cfg, grid, elevation_m, ocean, lake, salt_flat, biome, temperatu
     kpp = grid.km_per_px
 
     # --- slope (m per km), from the steepest of the two directions
-    if grid.wraps:
-        gx = (np.roll(elevation_m, -1, axis=1) - np.roll(elevation_m, 1, axis=1)) / 2
-    else:
-        gx = np.gradient(elevation_m, axis=1)
-    gy = np.gradient(elevation_m, axis=0)
-    cos_lat = np.maximum(np.cos(np.radians(grid.lat)), 0.05)
-    slope = np.hypot(gx / (kpp * cos_lat), gy / kpp)
-    slope = np.where(land, slope, 0.0)
+    slope = np.where(land, hydrology.slope_m_per_km(elevation_m, grid), 0.0)
 
     # --- fresh water: rivers on the cell's edges, lake shores, and rainfall
     near_lake = blur(lake.astype(float), 1.0, grid.wraps) > 0.05

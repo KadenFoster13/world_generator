@@ -29,7 +29,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `lake` | bool | lake surface |
 | `salt_flat` | bool | dry lake bed |
 | `lake_level_m` | m | water surface height where there's a lake (NaN elsewhere) |
-| `discharge_m3s` | m3/s | water draining through the cell (rivers themselves are on edges) |
+| `discharge_m3s` | m3/s | water draining through the cell (rivers themselves are on edges); from 1.11 a river loses what evaporates from the land it floods and from lakes beyond the rain (`open_water_evaporation` 1.3 x what crops could use, `flood_wet_share` 1.0 of the floodplain its flow makes), so rivers through hot, dry country shrink (Earth: the Niger and Indus ~1x their gauges, the Nile at Aswan 3.1x -> 1.6x) |
 | `catchment_km2` | km2 | land area draining through the cell |
 | `receiver` | flat index | cell this cell drains into (row * width + col); -1 = none |
 | `river` | bool | a river big enough to show when zoomed out drains through this cell |

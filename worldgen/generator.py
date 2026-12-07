@@ -1007,12 +1007,15 @@ def _find_lakes(elevation_m, filled, ocean, precip, temperature, cfg):
     return lake, salt, closed[basins] & (basins > 0), lake_level
 
 
-def _rivers(receiver, order, ocean, closed, precip, temperature, grid, cfg, inflow=None, runoff=None):
+def _rivers(receiver, order, ocean, closed, precip, temperature, grid, cfg, inflow=None, runoff=None,
+            elevation_m=None, lake=None):
     """River discharge (m3/s) and upstream catchment area (km2) for every pixel.
 
     `inflow` optionally adds (discharge, catchment) arrays of water entering from
     outside, for regions. `runoff` (mm/yr) replaces the yearly rule where it's known
-    month by month (Earth).
+    month by month (Earth). With `elevation_m` and `lake`, rivers lose what evaporates
+    from their flooded land and lakes beyond the rain (`flood_wet_share`,
+    `open_water_evaporation`); without them (carving valleys), nothing is lost.
     """
     px_area = hydrology.pixel_area_m2(grid.lat, grid.equivalent_width)
     if runoff is None:
@@ -1026,7 +1029,16 @@ def _rivers(receiver, order, ocean, closed, precip, temperature, grid, cfg, infl
     # Water leaving a closed basin is lost to evaporation instead of flowing on.
     recv = np.where(receiver >= 0, receiver, np.arange(receiver.size))
     leaving_closed = closed.ravel() & ~closed.ravel()[recv]
-    discharge = hydrology.accumulate(local, receiver, order, ~leaving_closed)
+    if elevation_m is None or lake is None or cfg.flood_wet_share <= 0:
+        discharge = hydrology.accumulate(local, receiver, order, ~leaving_closed)
+    else:
+        # Open water's yearly evaporation beyond its rain, as m3/s over the whole pixel.
+        evap = cfg.open_water_evaporation * cfg.evaporation_per_degree_mm * np.maximum(temperature, 0)
+        deficit = np.where(ocean, 0.0, np.maximum(evap - precip, 0) / 1000 * px_area / hydrology.SECONDS_PER_YEAR)
+        slope = hydrology.slope_m_per_km(elevation_m, grid)
+        flat_low = (np.clip(1 - slope / 6, 0, 1) * np.clip(1 - np.maximum(elevation_m, 0) / 1500, 0, 1))
+        discharge = hydrology.accumulate_losing(local, receiver, order, ~leaving_closed, deficit, flat_low,
+                                                lake & ~ocean, cfg.flood_wet_share)
     catchment = hydrology.accumulate(area_km2, receiver, order, np.ones(ocean.shape, bool))
     return discharge, catchment
 
@@ -1321,7 +1333,8 @@ def apply_climate(terrain: Terrain, cfg: WorldConfig) -> World:
     else:
         lake = salt_flat = closed = np.zeros(ocean.shape, bool)
         lake_level = np.full(ocean.shape, np.nan)
-    discharge, catchment = _rivers(receiver, order, ocean, closed, precip, temperature, grid, cfg, runoff=runoff)
+    discharge, catchment = _rivers(receiver, order, ocean, closed, precip, temperature, grid, cfg, runoff=runoff,
+                                   elevation_m=elevation_m, lake=lake)
     summer_rain = seasons.pop("summer_rain", None)      # Earth: the calendar's summer half
     if summer_rain is None and seasons.get("winter_rain") is not None:
         summer_rain = 1 - seasons["winter_rain"]        # generated worlds: seasons by the calendar already

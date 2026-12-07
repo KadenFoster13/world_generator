@@ -118,6 +118,41 @@ def accumulate(local_flow, receiver, order, passes):
     return np.array(flow).reshape(local_flow.shape)
 
 
+def accumulate_losing(local_flow, receiver, order, passes, deficit, flat_low, lake, wet_share):
+    """As `accumulate`, but a river loses water as it goes: `deficit` (m3/s per pixel if
+    all of it were open water) times the pixel's wetted share, its floodplain under water
+    for part of the year (from the flow reaching it: as worldgen.land's floodplain, x
+    `wet_share`) or all of it on a lake. Rivers crossing hot, dry country shrink (the
+    White Nile loses half its water in the Sudd); in humid country rain covers it."""
+    args = (local_flow.ravel().astype(np.float64).copy(), receiver.astype(np.int64), order.astype(np.int64),
+            passes.ravel().astype(np.bool_), deficit.ravel().astype(np.float64),
+            flat_low.ravel().astype(np.float64), lake.ravel().astype(np.bool_), float(wet_share))
+    if _fast.HAVE_NUMBA:
+        return _fast.losing_kernel(*args).reshape(local_flow.shape)
+    flow, recv, order_, ok, deficit_, fl, lk, share = args
+    for c in reversed(order_.tolist()):
+        q = flow[c]
+        if deficit_[c] > 0 and q > 0:
+            wet = 1.0 if lk[c] else min(np.clip(np.log10(max(q, 1.0) / 300) / 1.5, 0, 1) * fl[c] * share, 1.0)
+            q = max(q - deficit_[c] * wet, 0.0)
+            flow[c] = q
+        r = recv[c]
+        if r >= 0 and ok[c]:
+            flow[r] += q
+    return flow.reshape(local_flow.shape)
+
+
+def slope_m_per_km(elevation_m, grid):
+    """Steepest slope of the two directions, m per km."""
+    if grid.wraps:
+        gx = (np.roll(elevation_m, -1, axis=1) - np.roll(elevation_m, 1, axis=1)) / 2
+    else:
+        gx = np.gradient(elevation_m, axis=1)
+    gy = np.gradient(elevation_m, axis=0)
+    cos_lat = np.maximum(np.cos(np.radians(grid.lat)), 0.05)
+    return np.hypot(gx / (grid.km_per_px * cos_lat), gy / grid.km_per_px)
+
+
 def corner_grid(values, wraps=True, how="mean"):
     """Values at cell corners. Corner (r, c) is the top-left corner of cell (r, c), shared by
     cells (r-1, c-1), (r-1, c), (r, c-1) and (r, c) (fewer at the map's edges)."""

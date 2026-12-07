@@ -57,6 +57,26 @@ if HAVE_NUMBA:
         return filled, receiver, order[:count]
 
     @numba.njit(cache=True)
+    def losing_kernel(flow, receiver, order, ok, deficit, flat_low, lake, wet_share):
+        """Sum flow downstream, each pixel losing what evaporates from its flooded land
+        and lake water; see hydrology.accumulate_losing."""
+        for i in range(len(order) - 1, -1, -1):
+            c = order[i]
+            q = flow[c]
+            if deficit[c] > 0 and q > 0:
+                if lake[c]:
+                    wet = 1.0
+                else:
+                    f = np.log10(max(q, 1.0) / 300.0) / 1.5
+                    wet = min(min(max(f, 0.0), 1.0) * flat_low[c] * wet_share, 1.0)
+                q = max(q - deficit[c] * wet, 0.0)
+                flow[c] = q
+            r = receiver[c]
+            if r >= 0 and ok[c]:
+                flow[r] += q
+        return flow
+
+    @numba.njit(cache=True)
     def accumulate_kernel(flow, receiver, order, ok):
         """Sum flow downstream; see hydrology.accumulate."""
         for i in range(len(order) - 1, -1, -1):

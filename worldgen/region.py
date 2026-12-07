@@ -124,7 +124,7 @@ def generate_region(world: World, box: RegionBox) -> World:
     _, receiver, order = hydrology.priority_flood(routed, outlet, wraps=False)
     filled = hydrology.priority_flood(elevation_m, outlet, wraps=False)[0]   # water levels on the real ground
     discharge, catchment = _rivers(receiver, order, outlet, closed, precip, temperature,
-                                   grid, cfg, inflow=inflow, runoff=runoff)
+                                   grid, cfg, inflow=inflow, runoff=runoff, elevation_m=elevation_m, lake=lake)
     stream = (catchment >= cfg.river_min_catchment_km2) & ~ocean & ~lake
     river = stream & (discharge >= cfg.river_min_discharge_m3s)
 

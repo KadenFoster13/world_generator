@@ -64,6 +64,9 @@ class WorldConfig:
     river_detail_min_m3s: float = 75.0   # smallest river shown when fully zoomed in
     river_min_catchment_km2: float = 20000.0  # land that must drain into a point before it's a river
     evaporation_per_degree_mm: float = 55.0 # yearly evaporation per degree C above 0 (drier = fewer rivers)
+    open_water_evaporation: float = 1.3  # open water (flooded land, lakes) evaporates this x what crops could use
+    flood_wet_share: float = 1.0         # share of a floodplain under water over the year: a river loses what
+                                         # evaporates there beyond the rain (1.11)
     erosion: float = 0.7                 # how deeply rivers carve their valleys (0 = none, and more lakes survive)
     valley_width_km: float = 40.0        # how wide carved valleys spread
     wetland_threshold: float = 0.38      # wetness score (0..1) at which land becomes wetland
