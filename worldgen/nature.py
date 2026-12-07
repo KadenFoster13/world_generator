@@ -37,6 +37,11 @@ class Species:
     frost: tuple = ()         # frost-tender: (coldest-month C where it dies out, where it thrives)
     winter: tuple = ()        # also a winter crop: (coldest-month C range) where the year is too hot
     difficulty: float = 1.0   # how hard to domesticate (1 = easy, 3 = very slow)
+    tending_years: float = 0  # years people harvest or hunt it wild, fully engaged, before they first
+                              # sow or keep it: Earth's gap from the early Holocene to cultivation or
+                              # herding (less ~500 years' chance) x how engaged the foragers were (~0.3-0.7);
+                              # how slowly the tamed form then improves is `difficulty`
+    wild_use: float = 0       # crops: how much foragers live off the wild form where it grows well (0..1)
     chance: float = 0.6       # chance a large landmass has it at all
     homelands: tuple = (1, 2) # number of native homeland areas on a landmass that has it
     reach_km: float = 1500    # how far its wild range spreads from a homeland
@@ -50,63 +55,65 @@ SPECIES = (
     # Sown in autumn and reaped in spring, wheat and barley are also the winter crops of hot,
     # dry lands with mild winters (Egypt, Mesopotamia, the Indus and the Ganges: the rabi).
     Species("temperate_grain", "wild grain (wheat/barley-like)", "crop", (8, 20), 6, (250, 900), 4,
-            difficulty=1.0, chance=0.55, uses=("food", "fodder"), food=1.0, winter=(4, 17)),
+            difficulty=1.0, tending_years=0, wild_use=1.0, chance=0.55, uses=("food", "fodder"), food=1.0, winter=(4, 17)),
     Species("cold_grain", "hardy grain (rye/oat-like)", "crop", (2, 12), 5, (300, 1000), 3,
-            difficulty=1.4, chance=0.5, uses=("food", "fodder"), food=0.8),
+            difficulty=1.4, tending_years=2000, wild_use=0.3, chance=0.5, uses=("food", "fodder"), food=0.8),
     Species("wet_grain", "wetland grain (rice-like)", "crop", (18, 29), 4, (1000, 3000), 6,
-            elevation=(-100, 1500), needs_water=True, difficulty=1.5, chance=0.45, uses=("food",), food=1.2),
+            elevation=(-100, 1500), needs_water=True, difficulty=1.5, tending_years=1200, wild_use=0.6, chance=0.45, uses=("food",), food=1.2),
     # Slow to tame: wild sorghum and pearl millet were harvested for some 3,000 years (Nabta
     # Playa, ~6000 BCE) before tamed forms appear (~3000-2500 BCE): their seed heads shatter
-    # and ripen unevenly, so harvesting selected for tame traits only slowly.
+    # and ripen unevenly, so harvesting selected for tame traits only slowly. That wild phase
+    # is `tending_years` (1.12); once tamed they spread fast (pearl millet in India ~2000 BCE).
     Species("tropical_grain", "dry grain (millet/sorghum-like)", "crop", (18, 30), 5, (300, 1200), 4,
-            difficulty=2.0, chance=0.55, uses=("food", "fodder"), food=0.8),
+            difficulty=1.1, tending_years=3500, wild_use=0.6, chance=0.55, uses=("food", "fodder"), food=0.8),
     Species("slow_grain", "big grain, slow to tame (maize-like)", "crop", (14, 28), 6, (500, 2500), 4,
-            difficulty=2.0, chance=0.35, homelands=(1, 1), uses=("food", "fodder"), food=1.5),
+            difficulty=2.0, tending_years=500, wild_use=0.2, chance=0.35, homelands=(1, 1), uses=("food", "fodder"), food=1.5),
     Species("legume", "pulses (bean/lentil-like)", "crop", (6, 28), 6, (300, 1300), 3,
-            difficulty=1.0, chance=0.65, uses=("food",), food=0.7),
+            difficulty=1.0, tending_years=0, wild_use=0.4, chance=0.65, uses=("food",), food=0.7),
     Species("highland_tuber", "highland tuber (potato-like)", "crop", (4, 14), 5, (400, 1200), 3,
-            elevation=(1000, 4200), difficulty=1.3, chance=0.35, homelands=(1, 1), uses=("food",), food=1.1),
+            elevation=(1000, 4200), difficulty=1.3, tending_years=1200, wild_use=0.6, chance=0.35, homelands=(1, 1), uses=("food",), food=1.1),
     # Frost kills the plants in the ground (manioc grows 8-24 months, yams and taro all year):
     # grown where winters stay frost-free, not in the Pampas or the American South.
     Species("tropical_tuber", "tropical root crop (yam/taro-like)", "crop", (20, 30), 4, (1200, 3500), 6,
-            elevation=(-100, 1800), difficulty=1.5, chance=0.55, uses=("food",), food=1.0,
+            elevation=(-100, 1800), difficulty=1.5, tending_years=1000, wild_use=0.7, chance=0.55, uses=("food",), food=1.0,
             frost=(10.0, 15.0)),
     Species("tree_crop", "fruit and oil trees (olive/date/banana-like)", "crop", (12, 30), 5, (200, 2500), 4,
-            difficulty=1.5, chance=0.6, uses=("food", "oil"), food=0.6),
+            difficulty=1.5, tending_years=4000, wild_use=0.5, chance=0.6, uses=("food", "oil"), food=0.6),
     Species("fibre", "fibre plant (flax/cotton-like)", "crop", (10, 30), 6, (400, 1600), 4,
-            difficulty=1.2, chance=0.55, uses=("fibre",), food=0.0),
+            difficulty=1.2, tending_years=2000, wild_use=0.3, chance=0.55, uses=("fibre",), food=0.0),
     # Animals
     Species("cattle", "wild cattle", "animal", (2, 26), 8, (300, 1800), 0,
-            biomes=_OPEN + ("Boreal forest", "Wetland", "Temperate rainforest"), difficulty=1.5, chance=0.5,
+            biomes=_OPEN + ("Boreal forest", "Wetland", "Temperate rainforest"), difficulty=1.5, tending_years=1000, chance=0.5,
             reach_km=2500, uses=("meat", "milk", "traction", "leather"), food=1.0),
     Species("sheep_goat", "wild sheep and goats", "animal", (-2, 25), 8, (150, 1200), 0,
-            biomes=_OPEN + ("Alpine", "Desert"), elevation=(-100, 4500), difficulty=1.0, chance=0.55,
+            biomes=_OPEN + ("Alpine", "Desert"), elevation=(-100, 4500), difficulty=1.0, tending_years=500, chance=0.55,
             reach_km=2500, uses=("meat", "milk", "wool"), food=0.8),
     Species("pig", "wild pig", "animal", (2, 28), 6, (500, 2500), 0,
             biomes=("Temperate forest", "Temperate rainforest", "Tropical dry forest", "Tropical rainforest", "Wetland",
-                    "Savanna"), difficulty=1.5, chance=0.6, reach_km=2500, uses=("meat",), food=0.9),
+                    "Savanna"), difficulty=1.5, tending_years=1000, chance=0.6, reach_km=2500, uses=("meat",), food=0.9),
     Species("horse", "wild horse", "animal", (-4, 18), 6, (200, 900), 0,
-            biomes=("Grassland", "Scrubland", "Tundra", "Boreal forest"), difficulty=2.0, chance=0.3,
+            biomes=("Grassland", "Scrubland", "Tundra", "Boreal forest"), difficulty=2.0, tending_years=2500, chance=0.3,
             homelands=(1, 1), reach_km=3000, uses=("riding", "traction", "war", "milk"), food=0.5),
     Species("camel", "wild camel", "animal", (10, 30), 8, (20, 400), 0,
-            biomes=("Desert", "Scrubland", "Grassland"), difficulty=2.0, chance=0.3,
+            biomes=("Desert", "Scrubland", "Grassland"), difficulty=2.0, tending_years=3000, chance=0.3,
             homelands=(1, 1), reach_km=2500, uses=("pack", "riding", "milk", "war"), food=0.4),
     Species("llama", "wild highland camelid (llama-like)", "animal", (-4, 14), 6, (200, 1200), 0,
-            biomes=("Alpine", "Grassland", "Scrubland", "Tundra"), elevation=(1500, 5000), difficulty=1.5,
+            biomes=("Alpine", "Grassland", "Scrubland", "Tundra"), elevation=(1500, 5000), difficulty=1.5, tending_years=3000,
             chance=0.3, homelands=(1, 1), reach_km=2000, uses=("pack", "wool", "meat"), food=0.4),
     Species("fowl", "wild fowl (chicken-like)", "animal", (16, 30), 5, (800, 3000), 0,
             biomes=("Tropical dry forest", "Tropical rainforest", "Savanna", "Temperate forest"),
-            difficulty=0.8, chance=0.5, reach_km=2000, uses=("meat", "eggs"), food=0.4),
+            difficulty=0.8, tending_years=1500, chance=0.5, reach_km=2000, uses=("meat", "eggs"), food=0.4),
     # Small-seeded summer grains of dry country (foxtail and broomcorn millet): quick to
     # ripen in a short, hot, rainy summer, but sparse, tiny-seeded wild stands, so slower to
     # tame than wheat and barley (millet cultivation in north China ~8000 BCE, a village
-    # staple ~6500) and yielding less. (Added last so earlier species keep their bits.)
+    # staple ~6500: the wild phase is `tending_years`, 1.12) and yielding less. (Added last so
+    # earlier species keep their bits.)
     Species("millet", "small grain (millet-like)", "crop", (6, 20), 6, (250, 900), 3,
-            difficulty=1.6, chance=0.45, homelands=(1, 1), uses=("food", "fodder"), food=0.85),
+            difficulty=1.2, tending_years=500, wild_use=0.5, chance=0.45, homelands=(1, 1), uses=("food", "fodder"), food=0.85),
     # The silk moth, fed on mulberry leaves by farmers: silk, not food (1.8).
     Species("silkworm", "silk moth (silkworm-like)", "animal", (8, 24), 6, (500, 1800), 0,
             biomes=("Temperate forest", "Temperate rainforest", "Tropical dry forest"),
-            difficulty=1.5, chance=0.3, homelands=(1, 1), reach_km=800, uses=("silk",), food=0.0),
+            difficulty=1.5, tending_years=2000, chance=0.3, homelands=(1, 1), reach_km=800, uses=("silk",), food=0.0),
 )
 SPECIES_KEYS = tuple(s.key for s in SPECIES)
 

@@ -129,7 +129,8 @@ def _metadata(world):
         "config": asdict(world.cfg),
         "biomes": [name for name, _ in BIOMES],
         "species": [{"key": s.key, "label": s.label, "kind": s.kind, "uses": list(s.uses),
-                     "domestication_difficulty": s.difficulty, "food_value": s.food} for s in SPECIES],
+                     "domestication_difficulty": s.difficulty, "tending_years": s.tending_years, "wild_use": s.wild_use,
+                     "food_value": s.food} for s in SPECIES],
         "minerals": list(MINERALS),
         "fields": {name: {"units": u, "meaning": m} for name, (u, m) in FIELDS.items()},
         "edge_notes": EDGE_NOTES,
@@ -219,8 +220,9 @@ def fields_markdown():
     lines += [f"{i}. {name}" for i, (name, _) in enumerate(BIOMES)]
     lines += ["", "## Wild species", "",
               "Index into the first axis of `species_suitability` and `species_native`.", "",
-              "| # | Species | Kind | Uses | Domestication difficulty | Food value |", "|---|---|---|---|---|---|"]
-    lines += [f"| {i} | {s.label} (`{s.key}`) | {s.kind} | {', '.join(s.uses)} | {s.difficulty} | {s.food} |"
+              "| # | Species | Kind | Uses | Domestication difficulty | Tending years | Wild use | Food value |",
+              "|---|---|---|---|---|---|---|---|"]
+    lines += [f"| {i} | {s.label} (`{s.key}`) | {s.kind} | {', '.join(s.uses)} | {s.difficulty} | {s.tending_years:g} | {s.wild_use:g} | {s.food} |"
               for i, s in enumerate(SPECIES)]
     lines += ["", "## Climate over time", "",
               "`worldgen.ClimateHistory(world).at(year)` gives the temperature change and rainfall factor per",

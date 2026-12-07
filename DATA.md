@@ -111,33 +111,34 @@ rapids = slope >= rapids_min_slope_m_per_km.
 
 Index into the first axis of `species_suitability` and `species_native`.
 
-| # | Species | Kind | Uses | Domestication difficulty | Food value |
-|---|---|---|---|---|---|
-| 0 | wild grain (wheat/barley-like) (`temperate_grain`) | crop | food, fodder | 1.0 | 1.0 |
-| 1 | hardy grain (rye/oat-like) (`cold_grain`) | crop | food, fodder | 1.4 | 0.8 |
-| 2 | wetland grain (rice-like) (`wet_grain`) | crop | food | 1.5 | 1.2 |
-| 3 | dry grain (millet/sorghum-like) (`tropical_grain`) | crop | food, fodder | 1.1 | 0.8 |
-| 4 | big grain, slow to tame (maize-like) (`slow_grain`) | crop | food, fodder | 2.0 | 1.5 |
-| 5 | pulses (bean/lentil-like) (`legume`) | crop | food | 1.0 | 0.7 |
-| 6 | highland tuber (potato-like) (`highland_tuber`) | crop | food | 1.3 | 1.1 |
-| 7 | tropical root crop (yam/taro-like) (`tropical_tuber`) | crop | food | 1.5 | 1.0 |
-| 8 | fruit and oil trees (olive/date/banana-like) (`tree_crop`) | crop | food, oil | 1.5 | 0.6 |
-| 9 | fibre plant (flax/cotton-like) (`fibre`) | crop | fibre | 1.2 | 0.0 |
-| 10 | wild cattle (`cattle`) | animal | meat, milk, traction, leather | 1.5 | 1.0 |
-| 11 | wild sheep and goats (`sheep_goat`) | animal | meat, milk, wool | 1.0 | 0.8 |
-| 12 | wild pig (`pig`) | animal | meat | 1.5 | 0.9 |
-| 13 | wild horse (`horse`) | animal | riding, traction, war, milk | 2.0 | 0.5 |
-| 14 | wild camel (`camel`) | animal | pack, riding, milk, war | 2.0 | 0.4 |
-| 15 | wild highland camelid (llama-like) (`llama`) | animal | pack, wool, meat | 1.5 | 0.4 |
-| 16 | wild fowl (chicken-like) (`fowl`) | animal | meat, eggs | 0.8 | 0.4 |
-| 17 | small grain (millet-like) (`millet`) | crop | food, fodder | 1.6 | 0.85 |
-| 18 | silk moth (silkworm-like) (`silkworm`) | animal | silk | 1.5 | 0.0 |
+| # | Species | Kind | Uses | Domestication difficulty | Tending years | Wild use | Food value |
+|---|---|---|---|---|---|---|---|
+| 0 | wild grain (wheat/barley-like) (`temperate_grain`) | crop | food, fodder | 1.0 | 0 | 1 | 1.0 |
+| 1 | hardy grain (rye/oat-like) (`cold_grain`) | crop | food, fodder | 1.4 | 2000 | 0.3 | 0.8 |
+| 2 | wetland grain (rice-like) (`wet_grain`) | crop | food | 1.5 | 1200 | 0.6 | 1.2 |
+| 3 | dry grain (millet/sorghum-like) (`tropical_grain`) | crop | food, fodder | 1.1 | 3500 | 0.6 | 0.8 |
+| 4 | big grain, slow to tame (maize-like) (`slow_grain`) | crop | food, fodder | 2.0 | 500 | 0.2 | 1.5 |
+| 5 | pulses (bean/lentil-like) (`legume`) | crop | food | 1.0 | 0 | 0.4 | 0.7 |
+| 6 | highland tuber (potato-like) (`highland_tuber`) | crop | food | 1.3 | 1200 | 0.6 | 1.1 |
+| 7 | tropical root crop (yam/taro-like) (`tropical_tuber`) | crop | food | 1.5 | 1000 | 0.7 | 1.0 |
+| 8 | fruit and oil trees (olive/date/banana-like) (`tree_crop`) | crop | food, oil | 1.5 | 4000 | 0.5 | 0.6 |
+| 9 | fibre plant (flax/cotton-like) (`fibre`) | crop | fibre | 1.2 | 2000 | 0.3 | 0.0 |
+| 10 | wild cattle (`cattle`) | animal | meat, milk, traction, leather | 1.5 | 1000 | 0 | 1.0 |
+| 11 | wild sheep and goats (`sheep_goat`) | animal | meat, milk, wool | 1.0 | 500 | 0 | 0.8 |
+| 12 | wild pig (`pig`) | animal | meat | 1.5 | 1000 | 0 | 0.9 |
+| 13 | wild horse (`horse`) | animal | riding, traction, war, milk | 2.0 | 2500 | 0 | 0.5 |
+| 14 | wild camel (`camel`) | animal | pack, riding, milk, war | 2.0 | 3000 | 0 | 0.4 |
+| 15 | wild highland camelid (llama-like) (`llama`) | animal | pack, wool, meat | 1.5 | 3000 | 0 | 0.4 |
+| 16 | wild fowl (chicken-like) (`fowl`) | animal | meat, eggs | 0.8 | 1500 | 0 | 0.4 |
+| 17 | small grain (millet-like) (`millet`) | crop | food, fodder | 1.2 | 500 | 0.5 | 0.85 |
+| 18 | silk moth (silkworm-like) (`silkworm`) | animal | silk | 1.5 | 2000 | 0 | 0.0 |
 
 Cattle and pigs live in temperate rainforest too (southern China, southern Japan), from 1.6.8.
 Maize-like grain feeds 1.5x a wheat-like one (1.3 before 1.6.9): far more grain per field and per seed sown.
-Millet/sorghum-like grain is slower to tame (difficulty 2.0, 1.1 before 1.6.15): wild sorghum was harvested ~3,000 years before tamed forms appear.
+Millet/sorghum-like grain was slower to tame (difficulty 2.0 from 1.6.15 to 1.11, 1.1 before and after): wild sorghum was harvested ~3,000 years before tamed forms appear, which from 1.12 is its tending years; small millet-like grain likewise 1.6 -> 1.2.
 Wheat/barley-like grain is also a winter crop from 1.7.1: where the year is warmer than its range but the coldest month is 4-17 C (fading to 21 C), it suits as by that month, so it grows in Egypt, Mesopotamia, the Indus and the Ganges as it did on Earth (sown in autumn, reaped in spring).
-Small millet-like grain is its own species from 1.7.0 (before, millet was the wheat-like grain's homeland in north China): sparse, tiny-seeded wild stands make it slower to tame (difficulty 1.6) and it yields less (0.85); on Earth its homeland is the middle Yellow River. It is last in the list, so earlier species keep their index.
+Small millet-like grain is its own species from 1.7.0 (before, millet was the wheat-like grain's homeland in north China): sparse, tiny-seeded wild stands make it slower to tame (difficulty 1.6; from 1.12 tending years 500 and difficulty 1.2) and it yields less (0.85); on Earth its homeland is the middle Yellow River. It is last in the list, so earlier species keep their index.
+Tending years (1.12): how long people harvest or hunt a species wild, fully engaged, before they first sow or keep it. Set from Earth's gap between the early Holocene and the first cultivation or herding (less ~500 years for the chance of it happening), times how engaged the foragers who did it were (crowding x how much they lived off it, ~0.3-0.7): none for wheat- and barley-like grain and pulses (harvested since before 10,000 BCE, sown ~9500), 500 for maize-like grain (sown ~7000), millet (~8000) and sheep and goats, 1,000 for tropical roots (manioc and squash in SW Amazonia ~8300, taro at Kuk ~7000), cattle and pigs, 1,200 for rice (Shangshan ~9000, fields ~7000) and highland tubers (~7000), 1,500 for fowl, 2,000 for hardy grain (weeds in fields first), fibre and silk, 2,500 for the horse, 3,000 for camels and llamas, 3,500 for millet/sorghum-like grain (Nabta Playa ~7000, sown ~3500-2500) and 4,000 for fruit and oil trees (grown from cuttings and grafts). `difficulty` is how slowly the tamed form then improves. Wild use (1.12, crops): how much foragers live off the wild form where it grows well, which sets how fast they build up those years: wheat- and barley-like grain 1.0 (the Natufians' staple), tropical roots 0.7 (wild yams, taro and manioc, eaten all year), rice, millet/sorghum-like grain and highland tubers 0.6 (wild potatoes at Monte Verde ~12,500 BCE), millet and fruit and oil trees 0.5, pulses 0.4, hardy grain and fibre 0.3, maize-like grain 0.2 (teosinte's grain is tiny and hard-cased).
 Tropical root crops are frost-tender: their suitability fades from full at a coldest month of 15 C to none at 10 C (1.6.16), so they don't grow in the Pampas or the American South.
 
 ## Trade goods (1.8)
