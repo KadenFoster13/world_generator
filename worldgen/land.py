@@ -146,10 +146,16 @@ def land_fields(cfg, grid, elevation_m, ocean, lake, salt_flat, biome, temperatu
     # Rain in the cool half of the year counts for more (1.13.0): grain sown in autumn grows on
     # it while little evaporates, so dry farming reaches ~250 mm of winter rain (the Hauran, the
     # Jazira, the Maghreb, the Iranian plateau) but needs ~400 mm of summer rain (the Sahel,
-    # the Great Plains). Full worth at 80% winter rain, none at half or less.
+    # the Great Plains). Full worth at 80% winter rain, none at half or less. Only where the
+    # winter is mild enough for the grain to grow through it (1.13.2): on cold plateaus (central
+    # Anatolia, Armenia, Tabriz) it lies dormant under snow and dry farming needs ~350-400 mm.
     winter = seasons.get("winter_rain")
     worth = (1.0 if winter is None
              else 1 + cfg.winter_rain_worth * np.clip((winter - 0.5) / 0.3, 0, 1))
+    coldest = seasons.get("coldest_month_c")
+    if winter is not None and coldest is not None:
+        mild = np.clip((coldest - cfg.winter_rain_cold_c) / (cfg.winter_rain_mild_c - cfg.winter_rain_cold_c), 0, 1)
+        worth = 1 + (worth - 1) * mild
     irrigation = np.maximum(np.clip(precip * worth / 700, 0, 1), np.clip(np.log10(1 + river_flow) / 3, 0, 1))
     arable = (fertility * np.clip(1 - slope / 60, 0, 1) * np.clip(growing / 6, 0, 1)
               * np.clip(irrigation, 0, 1) * (1 - 0.6 * wetland))     # marshes need draining first

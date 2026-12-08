@@ -67,6 +67,8 @@ class WorldConfig:
     winter_rain_worth: float = 0.6      # rain in the cool half of the year is worth up to 1 + this for dry farming
                                         #   (1.13.0: winter grain grows on it as little evaporates: ~250 mm
                                         #   farms a Mediterranean dry belt, ~400 mm a summer-rain one)
+    winter_rain_cold_c: float = -3.0     # ... none of it where the coldest month is this cold or colder (dormant under snow)
+    winter_rain_mild_c: float = 3.0      # ... all of it where the coldest month is this mild or milder (1.13.2)
     open_water_evaporation: float = 1.3  # open water (flooded land, lakes) evaporates this x what crops could use
     flood_wet_share: float = 1.0         # share of a floodplain under water over the year: a river loses what
                                          # evaporates there beyond the rain (1.11)
