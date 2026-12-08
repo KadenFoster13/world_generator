@@ -121,6 +121,10 @@ SOILS = [
     (36.0, 37.2, 150, 0.75),    # the north Syrian plain (Aleppo, Idlib)
     (36.8, 39.8, 260, 0.75),    # the Jazira (Harran, the Balikh and the Khabur)
     (37.8, 32.8, 140, 0.70),    # the Konya plain (old lake beds)
+    # Iran's river oases (1.13.1): silt of rivers that end in the plateau's basins
+    (32.65, 51.67, 60, 0.75),   # Isfahan (the Zayandeh Rud)
+    (29.95, 52.85, 50, 0.75),   # the Marvdasht plain and Shiraz (the Kor)
+    (31.0, 61.6, 70, 0.75),     # Sistan (the Helmand's delta)
     (9.0, 39.0, 450, 0.75),     # Ethiopian highlands (volcanic)
     (19.3, -99.0, 400, 0.85),   # Trans-Mexican volcanic belt
     (14.5, -90.5, 300, 0.80),   # Guatemalan and Salvadoran volcanic highlands
@@ -335,6 +339,9 @@ OASES = [
     (35.7, 36.35, 40, 0.6),     # the Ghab (the Orontes' marshy valley)
     (32.3, 35.55, 50, 0.6),     # the Jordan valley
     (36.2, 37.15, 30, 0.4),     # Aleppo (the Quweiq)
+    (32.65, 51.67, 60, 0.7),    # Isfahan (the Zayandeh Rud, 1.13.1)
+    (29.95, 52.85, 50, 0.6),    # the Marvdasht plain and Shiraz (the Kor, 1.13.1)
+    (31.0, 61.6, 70, 0.7),      # Sistan (the Helmand's delta, 1.13.1)
 ]
 
 # Gorges too narrow for the stored grid (a few km wide in ~25 km cells): without them the
