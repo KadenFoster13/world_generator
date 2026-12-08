@@ -64,6 +64,9 @@ class WorldConfig:
     river_detail_min_m3s: float = 75.0   # smallest river shown when fully zoomed in
     river_min_catchment_km2: float = 20000.0  # land that must drain into a point before it's a river
     evaporation_per_degree_mm: float = 55.0 # yearly evaporation per degree C above 0 (drier = fewer rivers)
+    winter_rain_worth: float = 0.6      # rain in the cool half of the year is worth up to 1 + this for dry farming
+                                        #   (1.13.0: winter grain grows on it as little evaporates: ~250 mm
+                                        #   farms a Mediterranean dry belt, ~400 mm a summer-rain one)
     open_water_evaporation: float = 1.3  # open water (flooded land, lakes) evaporates this x what crops could use
     flood_wet_share: float = 1.0         # share of a floodplain under water over the year: a river loses what
                                          # evaporates there beyond the rain (1.11)

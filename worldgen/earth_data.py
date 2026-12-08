@@ -114,6 +114,13 @@ SOILS = [
     (8.3, 80.6, 160, 0.55),     # Sri Lanka's dry zone (reddish-brown earths)
     (10.8, 79.3, 120, 0.80),    # the Kaveri delta
     (16.5, 81.3, 160, 0.80),    # the Krishna and Godavari deltas
+    # the Fertile Crescent's dry-farming belt (1.13.0): deep red and basalt soils under scrub, where
+    # water, not soil, was the limit (the Hauran fed Rome; the Jazira and north Syria, Assyria)
+    (32.8, 36.3, 110, 0.80),    # the Hauran (basalt soils)
+    (33.5, 36.35, 50, 0.80),    # the Ghouta of Damascus (the Barada's silt)
+    (36.0, 37.2, 150, 0.75),    # the north Syrian plain (Aleppo, Idlib)
+    (36.8, 39.8, 260, 0.75),    # the Jazira (Harran, the Balikh and the Khabur)
+    (37.8, 32.8, 140, 0.70),    # the Konya plain (old lake beds)
     (9.0, 39.0, 450, 0.75),     # Ethiopian highlands (volcanic)
     (19.3, -99.0, 400, 0.85),   # Trans-Mexican volcanic belt
     (14.5, -90.5, 300, 0.80),   # Guatemalan and Salvadoran volcanic highlands
@@ -317,6 +324,17 @@ LAKES = [
     ("Malawi", [(-9.6, 34.0), (-12.0, 34.5), (-14.3, 35.2)], 474, 29600, False),
     ("Turkana", [(4.5, 36.0), (2.6, 36.6)], 360, 6405, True),
     ("Chad", [(13.0, 14.5)], 282, 20000, True),
+]
+
+# Oases and valleys watered by rivers and springs too small for the grid (well under the
+# 75 m3/s it maps), where canals watered the fields (1.13.0). Each: (lat, lon, radius_km,
+# irrigable 0..1), raising `irrigable` toward it.
+OASES = [
+    (33.5, 36.35, 40, 0.8),     # Damascus and the Ghouta (the Barada)
+    (34.9, 36.7, 60, 0.6),      # the Orontes at Homs and Hama (norias, canals)
+    (35.7, 36.35, 40, 0.6),     # the Ghab (the Orontes' marshy valley)
+    (32.3, 35.55, 50, 0.6),     # the Jordan valley
+    (36.2, 37.15, 30, 0.4),     # Aleppo (the Quweiq)
 ]
 
 # Gorges too narrow for the stored grid (a few km wide in ~25 km cells): without them the
