@@ -62,7 +62,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `tin` | 0..1 | tin deposits (rare; old and active mountain belts) |
 | `iron` | 0..1 | iron ore (common; also bog iron in wetlands) |
 | `gold` | 0..1 | gold deposits |
-| `silver` | 0..1 | silver deposits |
+| `silver` | 0..1 | silver deposits; on Earth, curated sources (`earth_data`: Laurion, Cartagena, Potosi ...; Rio Tinto and the Taurus, 1.13.3) |
 | `coal` | 0..1 | coal (lowland basins beside mountain belts) |
 | `oil` | 0..1 | oil (sedimentary basins and continental shelves; may be under shallow sea) |
 | `saltpeter` | 0..1 | natural saltpeter (hot deserts); needed for gunpowder |

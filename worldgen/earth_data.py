@@ -270,6 +270,8 @@ ORES = {
              (-31.0, 121.5, 300, 0.8)], # Western Australia
     "silver": [(37.7, 24.05, 80, 1.0),  # Laurion
                (37.6, -1.0, 150, 0.8),  # Iberia (Cartagena)
+               (37.7, -6.6, 120, 0.8),  # Rio Tinto (Tartessos, the Phoenicians' Huelva)
+               (37.4, 34.6, 100, 0.8),  # Taurus (Bolkardag)
                (-19.6, -65.75, 150, 1.0),  # Potosi
                (22.8, -102.6, 250, 1.0),   # Zacatecas
                (21.0, -101.3, 200, 0.8),   # Guanajuato
