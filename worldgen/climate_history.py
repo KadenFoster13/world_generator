@@ -59,6 +59,14 @@ EVENTS = (
 EVENT_RAMP = 30.0
 
 PATTERNS = 4             # independent regional patterns of warm/cold and wet/dry
+# How far rain swings over decades to centuries (standard deviation of the log of the rain
+# factor), by how dry the land is: rain varies little from one generation to the next where
+# it is plentiful (England's 30-year means stay within ~5%) and much more where it is short
+# (the Sahel's 1970s-80s were 25-30% drier than its 1950s). Full RAIN_SWING_ARID at rain of
+# RAIN_SWING_ARID_AT of evaporation or less, RAIN_SWING_HUMID at rain equal to it or more.
+RAIN_SWING_HUMID = 0.05
+RAIN_SWING_ARID = 0.18
+RAIN_SWING_ARID_AT = 0.3
 DROUGHTS_PER_1000_YEARS = 3.0
 VOLCANIC_WINTERS_PER_1000_YEARS = 8.0
 
@@ -105,6 +113,18 @@ class ClimateHistory:
                          rng.uniform(0, 2 * np.pi)) for _ in range(4)] for _ in range(2 * PATTERNS)]
         self.global_cycles = [(np.exp(rng.uniform(np.log(60), np.log(1000))), rng.uniform(0.05, 0.15),
                                rng.uniform(0, 2 * np.pi)) for _ in range(3)]
+        # Rain's swings scaled cell by cell to the size its dryness gives (RAIN_SWING_*): the
+        # summed patterns' spread over time at each cell (the cycles' sines are independent)
+        # brought to the target, so no place is left without swings by where the patterns
+        # happen to cross zero, and humid lands swing less than dry ones.
+        var = np.array([sum((a / 2) ** 2 / 2 for _, a, _ in self.cycles[k + PATTERNS]) for k in range(PATTERNS)],
+                       np.float32)
+        spread = np.sqrt(np.tensordot(var, np.stack(self.rain_patterns) ** 2, axes=1))
+        evaporation = world.cfg.evaporation_per_degree_mm * np.maximum(world.temperature_c, 1.0)
+        wetness = world.precip_mm / evaporation
+        dry = np.clip((1 - wetness) / (1 - RAIN_SWING_ARID_AT), 0, 1)
+        target = RAIN_SWING_HUMID + (RAIN_SWING_ARID - RAIN_SWING_HUMID) * dry
+        self.rain_scale = (target / np.maximum(spread, 1e-6)).astype(np.float32)
 
         span = end - start
         land = np.flatnonzero((~world.ocean).ravel())
@@ -176,9 +196,9 @@ class ClimateHistory:
             self._rain_stack = np.stack(self.rain_patterns).reshape(PATTERNS, -1)
         shape = self.polar_amplification.shape
         wt = np.array([0.5 * self._weight(k, year) for k in range(PATTERNS)], np.float32)
-        wr = np.array([0.12 * self._weight(k + PATTERNS, year) for k in range(PATTERNS)], np.float32)
+        wr = np.array([self._weight(k + PATTERNS, year) for k in range(PATTERNS)], np.float32)
         temp = g * self.polar_amplification + (wt @ self._temp_stack).reshape(shape)
-        precip = np.exp((wr @ self._rain_stack).reshape(shape) + np.float32(0.03 * g))
+        precip = np.exp((wr @ self._rain_stack).reshape(shape) * self.rain_scale + np.float32(0.03 * g))
         flood = np.ones(shape, np.float32)
         for k, (_, _, cooling, rain, _) in enumerate(EVENTS):
             w = self.event_strength(k, year)
