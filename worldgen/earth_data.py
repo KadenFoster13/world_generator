@@ -114,6 +114,11 @@ SOILS = [
     (8.3, 80.6, 160, 0.55),     # Sri Lanka's dry zone (reddish-brown earths)
     (10.8, 79.3, 120, 0.80),    # the Kaveri delta
     (16.5, 81.3, 160, 0.80),    # the Krishna and Godavari deltas
+    # (1.16.0) the coasts the hot, wet climate leached too far: Kalinga's delta, Kerala's
+    # paddy plains and laterite midlands, and Sri Lanka's wet zone (red-yellow podzolic soils)
+    (20.4, 86.0, 120, 0.78),    # the Mahanadi, Brahmani and Baitarani deltas (coastal Odisha)
+    (10.0, 76.4, 170, 0.55),    # Kerala's coast and midlands
+    (6.9, 80.3, 90, 0.50),      # Sri Lanka's wet zone
     # the Fertile Crescent's dry-farming belt (1.13.0): deep red and basalt soils under scrub, where
     # water, not soil, was the limit (the Hauran fed Rome; the Jazira and north Syria, Assyria)
     (32.8, 36.3, 110, 0.80),    # the Hauran (basalt soils)
@@ -403,6 +408,45 @@ RIVER_HEADS = {
     "Krishna, Mahabaleshwar": [(17.92, 73.66), (17.95, 73.89), (17.29, 74.18), (16.86, 74.57), (16.55, 75.4)],
     "Godavari, Trimbak": [(19.93, 73.53), (20.0, 73.79), (19.88, 74.48), (19.48, 75.38), (19.15, 76.2)],
     "Tungabhadra, Gangamoola": [(13.24, 75.25), (13.93, 75.57), (14.51, 75.80)],
+    # (1.16.0) Rivers the coarse relief sent to the wrong sea, along their real courses.
+    # Western Europe: the upper Danube and the Inn ran north into the Main, the Rhine west
+    # through Lorraine to the coast at Dunkirk, and the Rhone up the Saone into the Loire.
+    "Danube, Swabia to Pressburg": [(48.1, 9.0), (48.4, 10.0), (48.76, 11.42), (49.02, 12.1), (48.57, 13.46),
+                                    (48.3, 14.29), (48.2, 15.3), (48.2, 16.37), (48.14, 17.1)],
+    "Inn": [(47.27, 11.4), (47.58, 12.17), (47.86, 12.12), (48.06, 12.23), (48.25, 12.9), (48.57, 13.46)],
+    "Rhine, Basel to the sea": [(47.56, 7.6), (48.0, 7.6), (48.58, 7.8), (49.0, 8.35), (49.49, 8.45), (49.99, 8.27),
+                                (49.97, 7.9), (50.15, 7.7), (50.36, 7.6), (50.73, 7.1), (50.94, 6.96), (51.23, 6.77),
+                                (51.43, 6.76), (51.66, 6.62), (51.83, 6.25), (51.85, 5.87), (51.9, 5.2), (51.9, 4.5),
+                                (51.98, 4.05)],
+    "Moselle": [(49.12, 6.18), (49.36, 6.17), (49.6, 6.4), (49.75, 6.64), (50.0, 7.0), (50.15, 7.17), (50.36, 7.6)],
+    "Meuse": [(48.76, 5.59), (49.16, 5.38), (49.7, 4.94), (50.14, 4.83), (50.47, 4.87), (50.63, 5.57),
+              (50.85, 5.69), (51.19, 5.99), (51.37, 6.17), (51.7, 5.7), (51.7, 5.0), (51.6, 4.6)],
+    "Seine": [(48.3, 4.08), (48.45, 3.5), (48.39, 2.95), (48.54, 2.66), (48.85, 2.35), (49.0, 2.0), (48.99, 1.72),
+              (49.09, 1.48), (49.44, 1.1), (49.43, 0.5), (49.47, 0.15)],
+    "Marne": [(48.8, 4.75), (48.96, 4.36), (49.04, 3.96), (49.05, 3.4), (48.96, 2.88), (48.85, 2.35)],
+    "Oise and Aisne": [(49.3, 4.3), (49.38, 3.32), (49.42, 2.83), (49.26, 2.47), (49.0, 2.1)],
+    "Rhone": [(46.2, 6.14), (45.95, 5.8), (45.8, 5.25), (45.76, 4.83), (45.52, 4.87), (44.93, 4.89), (44.56, 4.75),
+              (43.95, 4.8), (43.68, 4.63), (43.4, 4.7)],
+    "Saone": [(47.45, 5.6), (47.19, 5.39), (47.0, 5.15), (46.78, 4.85), (46.3, 4.83), (45.98, 4.75), (45.76, 4.83)],
+    # The Three Parallel Rivers, ~30 km apart where they cut through the Hengduan ranges, all
+    # ran into the Irrawaddy (and the upper Salween into the Brahmaputra). Nudged a little
+    # apart so each keeps its own cells.
+    "Jinsha (upper Yangtze)": [(29.9, 99.2), (29.0, 99.4), (28.24, 99.4), (27.6, 99.6), (26.87, 99.95), (27.2, 100.2),
+                               (27.6, 100.5), (27.0, 100.85), (26.58, 101.7), (26.1, 102.2), (26.2, 102.8),
+                               (26.9, 102.95), (27.6, 103.3), (28.26, 103.65), (28.64, 104.4), (29.0, 104.6)],
+    "Lancang (upper Mekong)": [(31.2, 97.3), (30.3, 97.9), (29.6, 98.6), (29.0, 98.85), (28.4, 98.9), (27.5, 98.95),
+                               (26.6, 99.25), (25.85, 99.35), (25.0, 99.75), (24.5, 100.1), (23.6, 100.6)],
+    "Nu (Salween)": [(30.8, 95.6), (30.6, 96.3), (30.2, 97.2), (29.75, 97.6), (28.9, 98.1), (28.3, 98.2),
+                     (27.74, 98.35), (26.9, 98.5), (25.97, 98.85), (24.98, 98.88), (24.0, 98.8), (23.42, 98.65),
+                     (22.5, 98.45), (21.3, 98.05), (20.3, 97.95), (19.5, 97.75), (17.96, 97.72), (16.9, 97.63),
+                     (16.48, 97.62)],
+    # The West River ran out to the Gulf of Tonkin, not past Wuzhou to Canton.
+    "West River (Pearl)": [(22.7, 108.2), (23.1, 109.0), (23.4, 110.08), (23.48, 111.3), (23.05, 112.46),
+                           (22.9, 113.2), (22.6, 113.6)],
+    # The Sao Francisco ran north to the Parnaiba's mouth; the Magdalena west to the Sinu's.
+    "Sao Francisco, lower": [(-9.62, -42.08), (-9.43, -40.82), (-9.41, -40.5), (-8.75, -39.5), (-8.9, -38.6),
+                             (-9.4, -38.21), (-9.62, -37.76), (-10.21, -36.84), (-10.5, -36.4)],
+    "Magdalena, lower": [(9.2, -74.5), (9.24, -74.75), (9.79, -74.78), (10.25, -74.92), (11.0, -74.8), (11.1, -74.85)],
 }
 
 # Straits far narrower than a cell (1-30 km), which the grid shows as land closing off a
