@@ -159,6 +159,31 @@ def carve_gorges(z, grid):
     return z
 
 
+def earth_river_heads(receiver, grid, ocean):
+    """Send water from Earth's river heads on narrow divides (earth_data.RIVER_HEADS) along
+    their paths inland: each land cell on a path drains to the next cell on it. Returns
+    (receiver, changed) with `receiver` a new flat array."""
+    from .earth_data import RIVER_HEADS
+
+    receiver = np.array(receiver, dtype=np.int64)
+    h, w = grid.lat.shape
+    changed = False
+    for points in RIVER_HEADS.values():
+        cells = []
+        for (la0, lo0), (la1, lo1) in zip(points[:-1], points[1:]):
+            n = max(2, int(np.ceil(max(abs(la1 - la0), abs(lo1 - lo0)) / (0.25 * grid.dpp))))
+            for t in np.linspace(0, 1, n):
+                cell = _cell(grid, la0 + t * (la1 - la0), lo0 + t * (lo1 - lo0))
+                if cell is not None and (not cells or cells[-1] != cell):
+                    cells.append(cell)
+        for a, b in zip(cells[:-1], cells[1:]):
+            if ocean[a] or ocean[b]:
+                continue
+            receiver[a[0] * w + a[1]] = b[0] * w + b[1]
+            changed = True
+    return receiver, changed
+
+
 def earth_straits(grid, ocean):
     """Earth's narrow straits (earth_data.STRAITS) on a grid: the width (km) of the sea
     channel through each land cell it crosses, 0 elsewhere. The cells stay land (people

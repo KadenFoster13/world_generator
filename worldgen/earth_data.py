@@ -382,6 +382,27 @@ GORGES = {
                (31.84, 47.15, 8), (31.0, 47.43, 3)],
     "St Lawrence": [(44.2, -76.5, 74), (45.0, -74.7, 50), (45.5, -73.5, 10), (46.35, -72.5, 5),
                     (46.8, -71.2, 2), (47.5, -70.0, 0)],
+    # The Godavari through the Papikonda gorge in the Eastern Ghats to its own delta
+    # (without it the river spills west past Bhadrachalam into the Krishna's) (1.15.0).
+    "Godavari, Papikonda": [(17.67, 80.89, 40), (17.58, 81.27, 35), (17.45, 81.45, 25), (17.25, 81.65, 15),
+                            (17.0, 81.78, 10), (16.85, 81.95, 5), (16.7, 82.2, 0)],
+    # The Krishna through the Nallamala hills past Srisailam and Nagarjunakonda to its delta
+    # (without it the river turns south at Kurnool into the Penner) (1.15.0).
+    "Krishna, Srisailam": [(15.95, 78.1, 210), (16.08, 78.87, 150), (16.4, 79.1, 120), (16.57, 79.31, 90),
+                           (16.75, 79.9, 50), (16.51, 80.62, 15), (16.2, 80.95, 5), (15.85, 81.1, 0)],
+}
+
+# River heads on a divide narrower than a cell (1.15.0): the Western Ghats' crest is a few
+# km from the Arabian Sea, so on a ~50 km grid the cell holding the source of the Deccan's
+# great rivers drains west to the sea next door. Each: points from the source inland
+# (lat, lon); water in each cell on the path goes on to the next one, and from the last
+# downhill as usual. (A whole crest cell's runoff then goes east, where in truth the
+# windward slope's goes west: the east-flowing rivers come out somewhat large.)
+RIVER_HEADS = {
+    "Kaveri, Talakaveri": [(12.38, 75.49), (12.46, 75.96), (12.42, 76.57)],
+    "Krishna, Mahabaleshwar": [(17.92, 73.66), (17.95, 73.89), (17.29, 74.18), (16.86, 74.57), (16.55, 75.4)],
+    "Godavari, Trimbak": [(19.93, 73.53), (20.0, 73.79), (19.88, 74.48), (19.48, 75.38), (19.15, 76.2)],
+    "Tungabhadra, Gangamoola": [(13.24, 75.25), (13.93, 75.57), (14.51, 75.80)],
 }
 
 # Straits far narrower than a cell (1-30 km), which the grid shows as land closing off a

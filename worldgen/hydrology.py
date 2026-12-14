@@ -89,6 +89,31 @@ def priority_flood(elevation_m, ocean, wraps=True):
             np.array(order, dtype=np.int64))
 
 
+def drain_order(receiver):
+    """An order of the pixels that drain somewhere (receiver >= 0) such that, reversed, it
+    visits every pixel before the pixel it drains into (as priority_flood's), for a
+    receiver array changed after the flood."""
+    receiver = np.asarray(receiver, dtype=np.int64)
+    n = len(receiver)
+    drains = receiver >= 0
+    indeg = np.bincount(receiver[drains], minlength=n)
+    stack = np.flatnonzero(drains & (indeg == 0)).tolist()
+    recv = receiver.tolist()
+    deg = indeg.tolist()
+    up_first = []
+    while stack:
+        c = stack.pop()
+        up_first.append(c)
+        r = recv[c]
+        if r >= 0 and recv[r] >= 0:
+            deg[r] -= 1
+            if deg[r] == 0:
+                stack.append(r)
+    if len(up_first) != int(drains.sum()):
+        raise ValueError("drainage has a loop")
+    return np.array(up_first[::-1], dtype=np.int64)
+
+
 def pixel_area_m2(lat_deg, width):
     """Area of each pixel on an Earth-sized sphere."""
     side = 2 * np.pi * EARTH_RADIUS_M / width

@@ -31,7 +31,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `lake_level_m` | m | water surface height where there's a lake (NaN elsewhere) |
 | `discharge_m3s` | m3/s | water draining through the cell (rivers themselves are on edges); from 1.11 a river loses what evaporates from the land it floods and from lakes beyond the rain (`open_water_evaporation` 1.3 x what crops could use, `flood_wet_share` 1.0 of the floodplain its flow makes), so rivers through hot, dry country shrink (Earth: the Niger and Indus ~1x their gauges, the Nile at Aswan 3.1x -> 1.6x) |
 | `catchment_km2` | km2 | land area draining through the cell |
-| `receiver` | flat index | cell this cell drains into (row * width + col); -1 = none |
+| `receiver` | flat index | cell this cell drains into (row * width + col); -1 = none; on Earth, river heads on divides narrower than a cell drain along curated paths inland (`earth_data.RIVER_HEADS`: the Western Ghats' Kaveri, Krishna, Godavari and Tungabhadra, 1.15.0) |
 | `river` | bool | a river big enough to show when zoomed out drains through this cell |
 | `stream` | bool | enough catchment to count as a river at all |
 | `river_flow_east` | m3/s | river along the edge to the east neighbour (0 = none) |

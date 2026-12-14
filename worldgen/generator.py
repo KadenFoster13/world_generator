@@ -1323,6 +1323,11 @@ def apply_climate(terrain: Terrain, cfg: WorldConfig) -> World:
     elevation_m = erode(elevation_m, ocean, ocean, precip, temperature, grid, cfg, runoff=runoff)
     # Drainage: which way water flows from every pixel, and how full each basin can get.
     filled, receiver, order = hydrology.priority_flood(elevation_m, ocean)
+    if is_earth(cfg):   # Earth: river heads on divides narrower than a cell
+        from .earth import earth_river_heads
+        receiver, changed = earth_river_heads(receiver, grid, ocean)
+        if changed:
+            order = hydrology.drain_order(receiver)
     if cfg.lakes:
         lake, salt_flat, closed, lake_level = _find_lakes(elevation_m, filled, ocean, precip, temperature, cfg)
         if is_earth(cfg):   # Earth: its real lakes (the elevation has beds, not surfaces)
@@ -1381,6 +1386,12 @@ def erode(elevation_m, ocean, outlet, precip, temperature, grid, cfg, inflow=Non
     if cfg.erosion <= 0:
         return elevation_m
     _, receiver, order = hydrology.priority_flood(elevation_m, outlet, grid.wraps)
+    from .earth import is_earth
+    if is_earth(cfg):   # Earth: river heads on divides narrower than a cell
+        from .earth import earth_river_heads
+        receiver, changed = earth_river_heads(receiver, grid, outlet)
+        if changed:
+            order = hydrology.drain_order(receiver)
     none = np.zeros(ocean.shape, bool)
     flow, catchment = _rivers(receiver, order, outlet, none, precip, temperature, grid, cfg, inflow, runoff)
     channel = (catchment >= cfg.river_min_catchment_km2) & ~ocean
