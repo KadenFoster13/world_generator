@@ -142,6 +142,27 @@ SOILS = [
     (32.8, 130.8, 300, 0.75),   # Kyushu (volcanic ash and alluvium)
     (34.8, 135.0, 400, 0.75),   # Inland Sea, Kinai and the Nobi plain (alluvium)
     (37.0, 139.5, 400, 0.75),   # Kanto and southern Tohoku (volcanic ash)
+    # (1.17.0) Soils the biome alone gets wrong, from a check of 80 farming regions against
+    # the FAO soil map. Too rich: dry or sandy lands the climate makes grassland.
+    (53.3, 10.5, 260, 0.55),    # the north German plain (sandy glacial outwash, the Geest and Heide)
+    (52.6, 20.0, 380, 0.60),    # the Polish plain (sandy and loamy glacial soils)
+    # ... but the loess belt along their southern edge is among Europe's best farmland
+    (52.0, 11.4, 140, 0.85),    # the Magdeburg Borde and the Saxon loess
+    (50.9, 17.0, 160, 0.80),    # Silesia's loess
+    (50.3, 20.5, 130, 0.78),    # Lesser Poland's loess (Krakow, Sandomierz)
+    (52.7, 18.5, 90, 0.80),     # Kujawy's black earth
+    (40.5, -4.0, 330, 0.55),    # the Iberian meseta (thin calcareous and stony soils)
+    (-31.5, 117.5, 500, 0.30),  # southwest Australia (deeply leached sands and laterite)
+    (-34.0, 145.0, 450, 0.55),  # the Murray-Darling plains (red-brown earths)
+    (-19.0, 47.0, 330, 0.40),   # Madagascar's highlands (ferralsols)
+    # Too poor: river plains and volcanic uplands the climate leached or dried
+    (30.8, 74.5, 330, 0.70),    # the Punjab's doabs (alluvium between the five rivers)
+    (20.8, 106.2, 110, 0.80),   # the Red River delta
+    (22.8, 113.3, 100, 0.78),   # the Pearl River delta
+    (15.5, 120.7, 140, 0.70),   # central Luzon (alluvium and volcanic ash)
+    (0.4, 32.5, 280, 0.65),     # the Lake Victoria basin (Buganda's red nitisols)
+    (-0.6, 37.0, 220, 0.75),    # the Kenya highlands (volcanic soils of Mount Kenya and the Aberdares)
+    (38.0, -121.0, 330, 0.75),  # California's Central Valley (alluvium)
 ]
 
 # Earth's young volcanic soils: [(lat, lon, radius_km, strength 0..1)], the strongest disc
