@@ -91,6 +91,10 @@ class WorldConfig:
     rain_shadow: float = 0.35            # moisture lost per km of climb over mountains
     seasonality: float = 1.0             # scales summer/winter temperature swings (0 = no seasons)
     ocean_currents: float = 1.0          # strength of warm/cold ocean currents (0 = none)
+    forest_rain_mm: float = 480.0        # temperate land with a 20 C warmest month is forest above this much rain
+                                         #   a year, grassland below (down to 350 mm, then scrub) ...
+    forest_rain_per_summer_c: float = 40.0  # ... and needs this much more per degree of hotter summer (1.18.0:
+                                         #   steppe in Ukraine at 480 mm, forest in Poland at 480 mm)
     glacier_summer_max_c: float = 1.0    # land whose warmest month stays below this (and snowy) is glacier
 
     # ------------------------------------------------- rivers as cell edges

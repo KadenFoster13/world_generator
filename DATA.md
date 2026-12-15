@@ -25,7 +25,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `flood_summer` | 0..1 | share of the water passing a cell that fell in the warm half of the year upstream: when its river floods. The Nile (Ethiopian summer monsoon) ~0.8+, a late-summer flood after the harvest; the Tigris and Euphrates (Anatolian winter rain and snow) low, a spring flood with the crops in the field (1.6.18). From 1.9.1 each pixel takes the timing of the biggest river within 3 pixels, so a floodplain and delta share their river's flood |
 | `warm_months` | months | months warmer than 5 C |
 | `growing_months` | months | months both warm (>5 C) and wet (>40 mm) enough for crops without irrigation |
-| `biome` | index | index into metadata['biomes']; on Earth, the humid grasslands fire and grazing kept open (the prairie and the Pampas: `earth_data.GRASSLANDS`) are grassland, 1.6.9 |
+| `biome` | index | index into metadata['biomes']; on Earth, the humid grasslands fire and grazing kept open (the prairie and the Pampas: `earth_data.GRASSLANDS`) are grassland, 1.6.9; elsewhere temperate land under the forest-rain line is grassland, the line rising with summer heat and falling where rain comes in a mild winter (`forest_rain_mm`, `forest_rain_per_summer_c`), 1.18.0 |
 | `lake` | bool | lake surface |
 | `salt_flat` | bool | dry lake bed |
 | `lake_level_m` | m | water surface height where there's a lake (NaN elsewhere) |

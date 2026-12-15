@@ -1186,11 +1186,13 @@ def _climate(cfg, grid, elevation_m, ocean, wind=None):
     # A little fine noise on the biome thresholds so borders wander like real ecotones.
     t_jitter = 1.2 * fbm(tj_n, xyz, 12, 3)
     p_jitter = 1 + 0.18 * fbm(pj_n, xyz, 12, 3)
-    biome = _classify(elevation_m, ocean, temperature + t_jitter, precip * p_jitter)
     seasons = _seasons(cfg, lat, wobbly_lat, subtropics, temperature, precip, wind)
     if real is not None:
         for key, value in real[2].items():
             seasons[key] = np.where(ocean, seasons.get(key, 0.0), value)
+    biome = _classify(elevation_m, ocean, temperature + t_jitter, precip * p_jitter,
+                      _forest_rain(cfg, seasons, t_jitter))
+    if real is not None:
         # Real continental climates are cold on average but warm in summer: tundra only
         # where the warmest month stays below ~12 C (about the treeline); dry land with hot
         # summers and a mean above -3 C is steppe (Kazakhstan, Mongolia average 0-4 C);
@@ -1433,7 +1435,26 @@ def finish_world(world, seasons, env):
     add_cell_nature(world, env)
 
 
-def _classify(elev, ocean, t, p):
+def _forest_rain(cfg, seasons, t_jitter):
+    """Yearly rain (mm) temperate land needs to grow forest rather than grass (1.18.0).
+
+    Where trees give way to grass depends on how dry the summer gets, not on rain alone:
+    Poland's oak and pine forests and Ukraine's steppe both get ~480 mm, but Ukraine's
+    summers are 3-4 C hotter. So the threshold rises with the warmest month (~440 mm at
+    19 C, ~590 mm at 23 C). Mediterranean woodland grows through mild, rainy winters and
+    sits out the dry summer, so rain in the cool half of the year counts for more where
+    winters are mild, as for dry farming (land.py): ~490 mm of mostly winter rain keeps
+    Greece and Andalusia wooded."""
+    need = cfg.forest_rain_mm + cfg.forest_rain_per_summer_c * (seasons["warmest_month_c"] + t_jitter - 20)
+    winter, coldest = seasons.get("winter_rain"), seasons.get("coldest_month_c")
+    if winter is not None and coldest is not None:
+        worth = 1 + cfg.winter_rain_worth * np.clip((winter - 0.5) / 0.3, 0, 1)
+        mild = np.clip((coldest - cfg.winter_rain_cold_c) / (cfg.winter_rain_mild_c - cfg.winter_rain_cold_c), 0, 1)
+        need = need / (1 + (worth - 1) * mild)
+    return np.clip(need, 350, 1500)
+
+
+def _classify(elev, ocean, t, p, forest_rain=600.0):
     b = np.full(elev.shape, BIOME_ID["Temperate forest"], dtype=np.int16)
     tropical = t >= 19
     temperate = (t >= 4) & ~tropical
@@ -1448,12 +1469,15 @@ def _classify(elev, ocean, t, p):
 
     b[temperate & (p < 200)] = BIOME_ID["Desert"]
     b[temperate & (p >= 200) & (p < 350)] = BIOME_ID["Scrubland"]
-    b[temperate & (p >= 350) & (p < 600)] = BIOME_ID["Grassland"]
-    b[temperate & (p >= 600) & (p < 1500)] = BIOME_ID["Temperate forest"]
+    b[temperate & (p >= 350) & (p < forest_rain)] = BIOME_ID["Grassland"]
+    b[temperate & (p >= forest_rain) & (p < 1500)] = BIOME_ID["Temperate forest"]
     b[temperate & (p >= 1500)] = BIOME_ID["Temperate rainforest"]
 
     b[cold & (p < 250)] = BIOME_ID["Tundra"]
     b[cold & (p >= 250)] = BIOME_ID["Boreal forest"]
+    # ... but cool land with hot summers and too little rain for trees is steppe (northern
+    # Kazakhstan, the Kulunda, the Baraba's south), not taiga (1.18.0)
+    b[cold & (p >= 250) & (p < forest_rain) & (forest_rain > 400)] = BIOME_ID["Grassland"]
     b[(t >= -10) & (t < -2)] = BIOME_ID["Tundra"]
     b[(elev > 3300) & (t >= -10)] = BIOME_ID["Alpine"]
     b[t < -10] = BIOME_ID["Ice sheet"]
