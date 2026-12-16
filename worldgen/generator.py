@@ -164,6 +164,7 @@ class World:
     driest_month_mm: np.ndarray = None
     rain_seasonality: np.ndarray = None
     winter_rain: np.ndarray = None
+    open_land: np.ndarray = None     # (1.19) share of the ground in grass because forest lacks rain, 0..1
     flood_summer: np.ndarray = None  # share of a river's water that comes from warm-half rain upstream
     warm_months: np.ndarray = None
     growing_months: np.ndarray = None
@@ -1192,6 +1193,7 @@ def _climate(cfg, grid, elevation_m, ocean, wind=None):
             seasons[key] = np.where(ocean, seasons.get(key, 0.0), value)
     biome = _classify(elevation_m, ocean, temperature + t_jitter, precip * p_jitter,
                       _forest_rain(cfg, seasons, t_jitter))
+    seasons["open_land"] = _open_land(cfg, ocean, precip, _forest_rain(cfg, seasons, 0.0))
     if real is not None:
         # Real continental climates are cold on average but warm in summer: tundra only
         # where the warmest month stays below ~12 C (about the treeline); dry land with hot
@@ -1206,7 +1208,9 @@ def _climate(cfg, grid, elevation_m, ocean, wind=None):
         from .earth_data import GRASSLANDS
         woods = np.isin(biome, [BIOME_ID[n] for n in ("Temperate forest", "Savanna", "Tropical dry forest")])
         for g_lat, g_lon, radius_km in GRASSLANDS:
-            biome[woods & (_disc(grid, g_lat, g_lon, radius_km) > 0) & ~ocean] = BIOME_ID["Grassland"]
+            kept = woods & (_disc(grid, g_lat, g_lon, radius_km) > 0) & ~ocean
+            biome[kept] = BIOME_ID["Grassland"]
+            seasons["open_land"][kept] = 1.0
     # Mountain glaciers: snowy land whose warmest month stays around freezing
     # (also on high tropical peaks, like Kilimanjaro).
     glacier = (~ocean & (seasons["warmest_month_c"] + t_jitter < cfg.glacier_summer_max_c)
@@ -1452,6 +1456,19 @@ def _forest_rain(cfg, seasons, t_jitter):
         mild = np.clip((coldest - cfg.winter_rain_cold_c) / (cfg.winter_rain_mild_c - cfg.winter_rain_cold_c), 0, 1)
         need = need / (1 + (worth - 1) * mild)
     return np.clip(need, 350, 1500)
+
+
+def _open_land(cfg, ocean, precip, forest_rain):
+    """Share of the ground left in grass, not trees, because the rain falls short (1.19.0).
+
+    The forest edge is no line but a belt of forest-steppe: oak woods on the north slopes
+    and in the valleys, grass on the open interfluves (the Hungarian Alfold, the Wallachian
+    and Danubian plains, Ukraine's wooded steppe). Grass all through at open_land_full x the
+    rain forest needs, half at the need, none at 2 x 1 - open_land_full (1.15 x by default).
+    Counts only dryness: tundra is open for the cold, marsh for the wet."""
+    span = max(1.0 - cfg.open_land_full, 1e-3)
+    share = np.clip((1.0 + span - precip / forest_rain) / (2 * span), 0, 1)
+    return np.where(ocean, 0.0, share).astype(np.float32)
 
 
 def _classify(elev, ocean, t, p, forest_rain=600.0):

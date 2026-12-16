@@ -95,6 +95,7 @@ class WorldConfig:
                                          #   a year, grassland below (down to 350 mm, then scrub) ...
     forest_rain_per_summer_c: float = 40.0  # ... and needs this much more per degree of hotter summer (1.18.0:
                                          #   steppe in Ukraine at 480 mm, forest in Poland at 480 mm)
+    open_land_full: float = 0.85         # forest-steppe: all grass at this x the rain forest needs, half at 1x (1.19.0)
     glacier_summer_max_c: float = 1.0    # land whose warmest month stays below this (and snowy) is glacier
 
     # ------------------------------------------------- rivers as cell edges

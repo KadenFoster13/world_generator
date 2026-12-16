@@ -22,6 +22,7 @@ west to east starting at 180W), available as `world.<name>` and in files written
 | `driest_month_mm` | mm | rain in the driest month |
 | `rain_seasonality` | 0..1 | 0 = rain all year, 1 = all rain in one season |
 | `winter_rain` | 0..1 | share of the rain in the colder half of the year: high on Mediterranean-type coasts (dry summers), low in monsoon lands (1.6.12) |
+| `open_land` | 0..1 | share of the ground in grass rather than trees because the rain falls short of what forest needs (`biome`'s forest-rain line): the forest-steppe belt, all grass at `open_land_full` (0.85) times the need, half at the need, none at 1.15 times; 1 in Earth's fire-kept grasslands; dryness only (tundra and marsh not counted), 1.19.0 |
 | `flood_summer` | 0..1 | share of the water passing a cell that fell in the warm half of the year upstream: when its river floods. The Nile (Ethiopian summer monsoon) ~0.8+, a late-summer flood after the harvest; the Tigris and Euphrates (Anatolian winter rain and snow) low, a spring flood with the crops in the field (1.6.18). From 1.9.1 each pixel takes the timing of the biggest river within 3 pixels, so a floodplain and delta share their river's flood |
 | `warm_months` | months | months warmer than 5 C |
 | `growing_months` | months | months both warm (>5 C) and wet (>40 mm) enough for crops without irrigation |
