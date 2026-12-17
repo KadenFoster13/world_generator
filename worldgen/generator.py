@@ -211,6 +211,7 @@ class World:
     ivory: np.ndarray = None
     furs: np.ndarray = None
     amber: np.ndarray = None
+    stones: np.ndarray = None       # (1.20) prestige stones: lapis, turquoise, carnelian, jade, obsidian
     malaria: np.ndarray = None
     tsetse: np.ndarray = None
     wind_east: np.ndarray = None

@@ -503,4 +503,35 @@ GOODS = {
              (64.0, 20.0, 700, 0.7)],        # Scandinavia
     "amber": [(55.5, 20.0, 400, 1.0),        # the Baltic shore
               (56.0, 8.0, 200, 0.5)],        # Jutland
+    # Prestige stones (1.20): what was carried farthest hand to hand before towns traded.
+    "stones": [(36.6, 70.8, 150, 1.0),       # lapis lazuli: Badakhshan (Sar-i Sang)
+               (29.3, 63.5, 120, 0.5),       # lapis: the Chagai hills
+               (51.7, 103.5, 120, 0.5),      # lapis: south of Baikal
+               (-30.5, -70.8, 120, 0.5),     # lapis: the Chilean Andes
+               (21.8, 73.3, 220, 0.9),       # carnelian: Gujarat (Ratanpur, Khambhat)
+               (36.4, 58.6, 130, 1.0),       # turquoise: Nishapur
+               (29.0, 33.4, 110, 0.8),       # turquoise: Sinai (Serabit el-Khadim)
+               (41.5, 64.0, 180, 0.6),       # turquoise: the Kyzylkum
+               (35.4, -106.1, 250, 0.8),     # turquoise: Cerrillos, New Mexico
+               (33.5, -110.5, 200, 0.6),     # turquoise: Arizona
+               (36.5, 80.0, 280, 1.0),       # jade: Khotan and the Kunlun
+               (52.5, 100.5, 220, 0.6),      # jade: the Sayan
+               (40.3, 123.3, 110, 0.6),      # jade: Xiuyan, Liaoning
+               (15.0, -89.5, 120, 1.0),      # jadeite: the Motagua valley
+               (37.0, 137.8, 90, 0.6),       # jade: Itoigawa
+               (-42.5, 171.5, 180, 0.8),     # pounamu: South Island
+               (38.3, 34.5, 120, 1.0),       # obsidian: Cappadocia (Gollu Dag)
+               (38.7, 42.3, 140, 0.9),       # obsidian: Nemrut and Van
+               (40.4, 44.6, 140, 0.9),       # obsidian: Armenia
+               (37.5, 22.9, 100, 0.9),       # obsidian: Melos, an islet at 800 px: set on the Argolid shore, where it landed (Franchthi)
+               (38.0, 15.1, 90, 0.8),        # obsidian: Lipari, an islet: set on the facing Sicilian shore
+               (39.8, 8.7, 80, 0.7),         # obsidian: Monte Arci, Sardinia
+               (48.3, 21.4, 90, 0.7),        # obsidian: Tokaj
+               (8.5, 39.0, 280, 0.8),        # obsidian: the Ethiopian Rift
+               (-0.7, 36.3, 200, 0.8),       # obsidian: the Kenyan Rift
+               (20.2, -98.7, 120, 1.0),      # obsidian: Pachuca
+               (14.7, -90.4, 90, 0.8),       # obsidian: El Chayal
+               (44.5, -110.8, 150, 0.6),     # obsidian: Yellowstone
+               (-15.6, -71.6, 100, 0.7),     # obsidian: Chivay, Peru
+               (-38.5, 176.2, 140, 0.6)],    # obsidian: Taupo
 }

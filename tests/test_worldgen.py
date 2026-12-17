@@ -103,7 +103,7 @@ class GenerationTests(unittest.TestCase):
         self.assertGreater(np.median(w.species_suitability[w.species_native]), 0.5)
         self.assertFalse(w.species_native[:, w.ocean].any())
         self.assertTrue(w.species_native.any())
-        for m in MINERALS:
+        for m in MINERALS + ("stones",):
             v = getattr(w, m)
             self.assertTrue(((v >= 0) & (v <= 1)).all(), m)
         self.assertTrue(w.glacial_land[~w.ocean].sum() == 0)  # only today's sea can be ice-age land
@@ -256,6 +256,11 @@ class EarthTests(unittest.TestCase):
         self.assertTrue(self.near(w.oil > 0.6, 27, 50, 400), "oil in the Gulf")
         for name in ("copper", "tin", "gold", "silver"):     # unlisted places stay modest
             self.assertLess(float(np.percentile(getattr(w, name)[~w.ocean], 95)), 0.5, name)
+        # Prestige stones (1.20): lapis in Badakhshan, obsidian on Melos, jadeite in Guatemala.
+        self.assertTrue(self.near(w.stones > 0.6, 36.6, 70.8, 150), "lapis in Badakhshan")
+        self.assertTrue(self.near(w.stones > 0.5, 37.5, 22.9, 120), "Melian obsidian in the Argolid")
+        self.assertTrue(self.near(w.stones > 0.6, 15.0, -89.5, 150), "jadeite on the Motagua")
+        self.assertLess(float(np.percentile(w.stones[~w.ocean], 95)), 0.5)
 
     def test_lakes(self):
         w = self.world

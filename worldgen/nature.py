@@ -389,14 +389,15 @@ def _earth_ores(grid, places, patchiness):
 
 
 # -------------------------------------------------------------- trade goods
-GOODS = ("spices", "incense", "ivory", "furs", "amber")
+GOODS = ("spices", "incense", "ivory", "furs", "amber", "stones")
 
 
 def goods_fields(world):
     """Where valuable goods come from (0..1 on land): spices from hot, very wet lands (most on
     islands and coasts), incense from hot, dry country near the sea, ivory from elephant
     country (tropical savanna and forest), furs from the northern forests, amber from cool
-    shores near old forests. Each in patches; on Earth its real regions (earth_data.GOODS)."""
+    shores near old forests, prestige stones (obsidian, lapis, turquoise, jade) from volcanic
+    and rugged upland country (1.20). Each in patches; on Earth its real regions (earth_data.GOODS)."""
     cfg, grid = world.cfg, world.grid
     land = ~world.ocean & ~world.lake
     t, p = world.temperature_c, world.precip_mm
@@ -422,9 +423,12 @@ def goods_fields(world):
         "furs": np.clip(boreal + 0.5 * (forest & (t < 6)), 0, 1) * smoothstep(-15, -5, t),
         "amber": smoothstep(0, 4, t) * (1 - smoothstep(10, 14, t)) * shore
                  * np.clip(2 * blur(forest.astype(np.float32), 200 / kpp, grid.wraps), 0, 1),
+        "stones": np.clip(np.maximum(smoothstep(800, 2200, np.maximum(world.elevation_m, 0)),
+                                    getattr(world, "volcanic_soil", None) if getattr(world, "volcanic_soil", None) is not None else 0.0),
+                         0, 1),
     }
     rarity = {"spices": (6, 0.2, 0.6), "incense": (6, -0.1, 0.35), "ivory": (3, -0.3, 0.2),
-              "furs": (3, -0.4, 0.1), "amber": (8, 0.35, 0.7)}
+              "furs": (3, -0.4, 0.1), "amber": (8, 0.35, 0.7), "stones": (8, 0.45, 0.8)}
     out = {}
     earth = is_earth(cfg)
     for k, name in enumerate(GOODS):

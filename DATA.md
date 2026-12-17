@@ -144,10 +144,14 @@ Tropical root crops are frost-tender: their suitability fades from full at a col
 
 ## Trade goods (1.8)
 
-`spices`, `incense`, `ivory`, `furs`, `amber` (0..1 on land, in patches): where valuable goods
+`spices`, `incense`, `ivory`, `furs`, `amber`, `stones` (0..1 on land, in patches): where valuable goods
 come from. Spices: hot (22-26 C), very wet (1,500-2,500 mm) land, most near the sea. Incense:
 hot, dry (20-900 mm) upland near the sea. Ivory: elephant country (tropical savanna and forest,
 400+ mm). Furs: boreal forest and cold temperate forest. Amber: cool shores near old forests.
+Stones (1.20): prestige stones carried far hand to hand before towns traded (lapis lazuli,
+turquoise, carnelian, jade, obsidian): rugged upland (800-2,200 m) and volcanic soil in patches;
+on Earth 30 real sources (Badakhshan lapis, Nishapur and Sinai turquoise, Gujarat carnelian,
+Khotan and Motagua jade, Anatolian, Aegean, Rift and Mexican obsidian).
 On Earth from the real source regions (earth_data.GOODS) plus a damped copy of the climate's.
 Salt, gold and silver were already here. Silk comes from the silkworm species (18), kept by
 farmers.

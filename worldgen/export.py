@@ -100,6 +100,7 @@ FIELDS = {
     "ivory": ("0..1", "elephant country (tropical savanna and forest)"),
     "furs": ("0..1", "fur animals (northern forests)"),
     "amber": ("0..1", "amber (cool shores near old forests)"),
+    "stones": ("0..1", "prestige stones: lapis, turquoise, carnelian, jade, obsidian (volcanic and old mountain country) (1.20)"),
     "malaria": ("0..1", "malaria-type disease risk (hot, wet, low ground)"),
     "tsetse": ("0..1", "tsetse-fly zone, deadly to cattle and horses (hot woodland savanna)"),
     "wind_east": ("m/s", "prevailing wind over the sea, toward the east (negative = toward the west)"),
