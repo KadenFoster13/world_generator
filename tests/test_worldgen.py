@@ -252,6 +252,11 @@ class EarthTests(unittest.TestCase):
         self.assertTrue(self.near(w.tin > 0.6, 50.3, -5.2, 150), "tin in Cornwall")
         self.assertTrue(self.near(w.tin > 0.6, 3.5, 101.5, 300), "tin in Malaya")
         self.assertTrue(self.near(w.copper > 0.6, 35, 33, 120), "copper on Cyprus")
+        self.assertTrue(self.near(w.copper > 0.4, 29.0, 33.4, 120), "copper in Sinai")
+        self.assertTrue(self.near(w.copper > 0.25, 26.5, 33.8, 200), "copper in the Eastern Desert")
+        self.assertTrue(self.near(w.tin > 0.3, 39.3, 67.8, 150), "tin in the Zeravshan")
+        self.assertTrue(self.near(w.copper > 0.3, 28.0, 75.8, 150), "copper at Khetri")
+        self.assertTrue(self.near(w.gold > 0.3, -19.5, 30.5, 300), "gold on the Zimbabwe plateau")
         self.assertTrue(self.near(w.silver > 0.6, -19.6, -65.75, 150), "silver at Potosi")
         self.assertTrue(self.near(w.oil > 0.6, 27, 50, 400), "oil in the Gulf")
         for name in ("copper", "tin", "gold", "silver"):     # unlisted places stay modest

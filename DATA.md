@@ -155,6 +155,11 @@ Khotan and Motagua jade, Anatolian, Aegean, Rift and Mexican obsidian).
 On Earth from the real source regions (earth_data.GOODS) plus a damped copy of the climate's.
 Salt, gold and silver were already here. Silk comes from the silkworm species (18), kept by
 farmers.
+Earth's ore deposits (earth_data.ORES, 1.21): the deposits that mattered before 1300 were added:
+tin in the Zeravshan, Brittany, the Thai-Burmese belt and Nanling; copper in Sinai, Egypt's Eastern
+Desert, Khetri, central Iran (Anarak, Kerman), Tuscany, Wales, Ireland, the Slovak ore mountains,
+Kazakhstan, Shanxi, west Mexico and Falun; gold on the Zimbabwe plateau, at Kolar, in Colchis,
+Colombia, Sumatra and northern Japan; silver in Panjshir, Shash-Ilaq, the Harz, Sardinia and Taxco.
 
 ## Climate over time
 

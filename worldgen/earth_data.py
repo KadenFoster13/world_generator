@@ -261,19 +261,38 @@ ORES = {
             (-19.0, -66.0, 300, 0.9),   # Bolivian tin belt
             (9.5, 8.8, 150, 0.8),       # Jos plateau
             (34.0, 66.0, 250, 0.6),     # Afghanistan
-            (-1.5, 106.0, 250, 0.8)],   # Bangka and Belitung
+            (-1.5, 106.0, 250, 0.8),    # Bangka and Belitung
+            # (1.21) the rest of the tin that mattered before 1300:
+            (39.3, 67.8, 150, 0.8),     # Zeravshan (Mushiston, Karnab): Central Asia's Bronze Age mines
+            (47.9, -3.0, 150, 0.7),     # Brittany
+            (12.5, 98.8, 350, 0.8),     # the Thai-Burmese tin belt (Tenasserim)
+            (25.0, 112.0, 250, 0.7)],   # Nanling (Hunan and Guangxi)
     "copper": [(35.0, 33.0, 120, 1.0),  # Cyprus
                (37.7, -6.6, 150, 0.9),  # Rio Tinto, Iberian pyrite belt
                (38.5, 39.5, 250, 0.8),  # eastern Anatolia (Ergani)
                (44.0, 22.0, 250, 0.8),  # Balkans (Rudna Glava, Bor)
                (30.6, 35.4, 120, 0.7),  # Wadi Arabah (Timna, Faynan)
+               (29.0, 33.4, 120, 0.7),  # Sinai (Wadi Maghara, Serabit el-Khadim) (1.21)
+               (26.5, 33.8, 220, 0.6),  # Egypt's Eastern Desert (Wadi Dara and the Red Sea hills) (1.21)
                (24.0, 57.0, 200, 0.7),  # Oman (Magan)
                (-23.0, -69.0, 500, 1.0),  # Atacama
                (-12.0, 27.5, 400, 1.0),   # Central African copperbelt
                (47.0, -88.5, 250, 0.9),   # Lake Superior native copper
                (53.0, 59.0, 300, 0.7),    # Urals
                (47.5, 91.0, 300, 0.6),    # Altai
-               (31.0, 117.5, 250, 0.7)],  # lower Yangtze (Tonglushan)
+               (31.0, 117.5, 250, 0.7),   # lower Yangtze (Tonglushan)
+               # (1.21) the rest of the copper that mattered before 1300:
+               (28.0, 75.8, 150, 0.7),    # Khetri, Rajasthan: the Harappans' copper
+               (33.3, 53.7, 150, 0.7),    # Anarak and Talmessi, central Iran
+               (29.9, 55.5, 200, 0.7),    # Kerman (Shahr-i Babak)
+               (43.1, 10.9, 100, 0.6),    # Tuscany (Colline Metallifere)
+               (53.2, -3.9, 80, 0.5),     # Great Orme, Wales
+               (52.0, -9.6, 80, 0.5),     # Ross Island, Ireland
+               (48.7, 19.3, 120, 0.6),    # the Slovak ore mountains
+               (47.8, 67.7, 200, 0.7),    # Zhezkazgan, Kazakhstan
+               (35.2, 111.5, 150, 0.7),   # Zhongtiao Shan, Shanxi: the Shang's copper
+               (19.0, -101.5, 200, 0.6),  # Michoacan, west Mexico
+               (60.6, 15.6, 100, 0.7)],   # Falun
     "iron": [(31.5, 106.0, 400, 0.6),   # Sichuan
              (47.0, 1.5, 400, 0.6),     # France
              (48.0, 33.5, 250, 0.8),    # Kryvyi Rih
@@ -293,7 +312,14 @@ ORES = {
              (-7.0, -76.0, 400, 0.7),   # Andes
              (39.0, -120.5, 300, 0.8),  # California
              (62.0, 130.0, 600, 0.7),   # Siberia
-             (-31.0, 121.5, 300, 0.8)], # Western Australia
+             (-31.0, 121.5, 300, 0.8),  # Western Australia
+             # (1.21) gold that drew trade before 1300 (the Witwatersrand reef lay too deep until 1886):
+             (-19.5, 30.5, 350, 0.9),   # the Zimbabwe plateau (Great Zimbabwe, Kilwa's trade)
+             (12.95, 78.3, 120, 0.8),   # Kolar
+             (42.3, 42.5, 150, 0.6),    # Colchis
+             (5.5, -75.0, 300, 0.8),    # Colombia (the Muisca, Quimbaya)
+             (-0.5, 100.5, 250, 0.7),   # Sumatra (Minangkabau)
+             (39.0, 141.0, 150, 0.7)],  # Mutsu, northern Japan
     "silver": [(37.7, 24.05, 80, 1.0),  # Laurion
                (37.6, -1.0, 150, 0.8),  # Iberia (Cartagena)
                (37.7, -6.6, 120, 0.8),  # Rio Tinto (Tartessos, the Phoenicians' Huelva)
@@ -303,7 +329,13 @@ ORES = {
                (21.0, -101.3, 200, 0.8),   # Guanajuato
                (50.6, 13.0, 120, 0.8),     # Erzgebirge
                (35.1, 132.4, 100, 0.8),    # Iwami
-               (40.5, 30.0, 250, 0.6)],    # Anatolia
+               (40.5, 30.0, 250, 0.6),     # Anatolia
+               # (1.21) medieval silver:
+               (35.3, 69.7, 120, 0.7),     # Panjshir
+               (41.0, 70.0, 150, 0.7),     # Shash and Ilaq (the Samanids' dirhams)
+               (51.9, 10.4, 80, 0.8),      # the Harz (Rammelsberg, ~968)
+               (39.3, 8.5, 80, 0.6),       # Sardinia (Iglesias)
+               (18.5, -99.6, 120, 0.8)],   # Taxco
     "coal": [(51.5, -1.5, 300, 0.9), (51.5, 7.0, 150, 1.0), (50.5, 19.0, 150, 0.8), (48.0, 38.0, 200, 0.9),
              (38.0, -81.0, 400, 1.0), (54.0, 87.0, 300, 0.9), (38.0, 112.0, 400, 1.0), (23.5, 86.5, 200, 0.8),
              (-32.5, 151.0, 300, 0.8), (-26.0, 29.0, 300, 0.8)],
