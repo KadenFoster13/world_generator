@@ -258,6 +258,10 @@ class EarthTests(unittest.TestCase):
         self.assertTrue(self.near(w.copper > 0.3, 28.0, 75.8, 150), "copper at Khetri")
         self.assertTrue(self.near(w.gold > 0.3, -19.5, 30.5, 300), "gold on the Zimbabwe plateau")
         self.assertTrue(self.near(w.silver > 0.6, -19.6, -65.75, 150), "silver at Potosi")
+        # 1.22: narrow valleys and great swamps
+        self.assertLess(self.at(w.floodplain, 21.4, 30.6), 0.1, "Nubia's Nile is a strip")
+        self.assertTrue(self.near(w.floodplain > 0.4, 26.0, 32.5, 150), "Upper Egypt keeps its floodplain")
+        self.assertGreater(self.at(w.wetland, 8.0, 30.8), 0.6, "the Sudd is swamp")
         self.assertTrue(self.near(w.oil > 0.6, 27, 50, 400), "oil in the Gulf")
         for name in ("copper", "tin", "gold", "silver"):     # unlisted places stay modest
             self.assertLess(float(np.percentile(getattr(w, name)[~w.ocean], 95)), 0.5, name)

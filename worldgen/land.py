@@ -83,6 +83,17 @@ def land_fields(cfg, grid, elevation_m, ocean, lake, salt_flat, biome, temperatu
     flood_flow = np.clip(np.log10(np.maximum(river_flow, 1) / 300) / 1.5, 0, 1)   # 300 -> 0, ~10,000 m3/s -> 1
     floodplain = np.where(land & ~salt_flat, flood_flow * np.clip(1 - slope / 6, 0, 1)
                           * np.clip(1 - np.maximum(elevation_m, 0) / 1500, 0, 1), 0.0)
+    from .earth import is_earth
+    if is_earth(cfg):   # Earth: narrow valleys and great swamps the coarse map can't see (1.22)
+        from .earth import _disc
+        from .earth_data import SWAMPS, VALLEYS
+        for lat, lon, radius_km, most in VALLEYS:
+            w = np.clip(2.5 * _disc(grid, lat, lon, radius_km), 0, 1)
+            floodplain = floodplain - np.clip(floodplain - most, 0, None) * w
+        for lat, lon, radius_km, wet, most in SWAMPS:
+            w = np.clip(2.5 * _disc(grid, lat, lon, radius_km), 0, 1)
+            floodplain = floodplain - np.clip(floodplain - most, 0, None) * w
+            wetland = np.where(land & ~salt_flat, np.maximum(wetland, wet * w), wetland)
 
     # --- soil fertility
     fertility = _by_biome(biome, _FERTILITY)

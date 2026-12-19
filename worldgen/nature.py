@@ -81,11 +81,13 @@ SPECIES = (
             difficulty=1.5, tending_years=4000, wild_use=0.5, chance=0.6, uses=("food", "oil"), food=0.6),
     Species("fibre", "fibre plant (flax/cotton-like)", "crop", (10, 30), 6, (400, 1600), 4,
             difficulty=1.2, tending_years=2000, wild_use=0.3, chance=0.55, uses=("fibre",), food=0.0),
-    # Animals
-    Species("cattle", "wild cattle", "animal", (2, 26), 8, (300, 1800), 0,
+    # Animals. Goats, hair sheep and humped cattle thrive in the hottest herding lands, at
+    # 27-30 C a year (the Sahel, Sudan, Arabia, the Deccan): 1.22 (was 25 and 26 C, which
+    # halved them in the Sahel and stalled the herders' spread south of the Sahara).
+    Species("cattle", "wild cattle", "animal", (2, 28), 8, (300, 1800), 0,
             biomes=_OPEN + ("Boreal forest", "Wetland", "Temperate rainforest"), difficulty=1.5, tending_years=1000, chance=0.5,
             reach_km=2500, uses=("meat", "milk", "traction", "leather"), food=1.0),
-    Species("sheep_goat", "wild sheep and goats", "animal", (-2, 25), 8, (150, 1200), 0,
+    Species("sheep_goat", "wild sheep and goats", "animal", (-2, 29), 8, (150, 1200), 0,
             biomes=_OPEN + ("Alpine", "Desert"), elevation=(-100, 4500), difficulty=1.0, tending_years=500, chance=0.55,
             reach_km=2500, uses=("meat", "milk", "wool"), food=0.8),
     Species("pig", "wild pig", "animal", (2, 28), 6, (500, 2500), 0,

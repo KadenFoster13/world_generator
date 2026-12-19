@@ -240,6 +240,38 @@ VOLCANIC_SOILS = [
     (-38.5, 176.0, 250, 0.6),   # New Zealand's North Island
 ]
 
+# Earth's narrow valleys: big rivers through rock, whose farmable floodplain is a strip a
+# few km wide, not the broad basins the coarse map suggests: [(lat, lon, radius_km, most
+# floodplain 0..1)], full over most of the radius (1.22). The Nile through Nubia runs past
+# cataracts between rock walls (strips of 1-3 km; none in the Batn el-Hajar), the Blue Nile's
+# banks stand high above its flood (no basin farming before the Sennar dam, 1925), and the
+# Senegal's flood-retreat land (the walo) is a band ~10-20 km wide.
+VALLEYS = [
+    (23.5, 32.4, 90, 0.06),     # above Aswan: the First Cataract and Kalabsha
+    (22.0, 31.6, 220, 0.06),    # Lower Nubia (to the Second Cataract)
+    (21.0, 30.9, 180, 0.05),    # Batn el-Hajar and the Third Cataract
+    (19.4, 30.2, 130, 0.15),    # the Dongola Reach: some broad basins (Kerma)
+    (18.0, 31.2, 200, 0.06),    # the cataract country of the great bend (the map's river cuts
+                                #   across the Bayuda instead of looping by Abu Hamed)
+    (16.2, 32.3, 170, 0.10),    # Shendi to Khartoum
+    (14.0, 33.5, 250, 0.08),    # the Blue Nile below Sennar and the Gezira
+    (12.0, 34.5, 200, 0.08),    # the Blue Nile above Sennar
+    (16.0, -14.0, 300, 0.15),   # the Senegal's middle valley
+]
+
+# Earth's great swamps and flooded grasslands, where the flood stands too long for a crop on
+# its retreat: grazed on their margins, not farmed (1.22): [(lat, lon, radius_km, wetland
+# 0..1, most floodplain 0..1)]. Wetland is raised and floodplain lowered, fully over most of the radius.
+SWAMPS = [
+    (8.0, 30.8, 320, 0.85, 0.05),   # the Sudd and the Bahr el Ghazal
+    (8.5, 33.3, 120, 0.7, 0.05),    # the Machar marshes
+    (-18.0, -57.0, 350, 0.85, 0.05),  # the Pantanal
+    (-28.5, -57.2, 150, 0.7, 0.05),   # the Esteros del Ibera
+    (-33.8, -58.8, 120, 0.7, 0.1),    # the Parana delta
+    (7.5, -68.5, 300, 0.6, 0.05),     # the flooded llanos of the Apure
+    (11.5, 15.0, 200, 0.5, 0.15),     # Lake Chad's floodplains (the yaeres of the Logone and Chari)
+]
+
 # Earth's humid grasslands, kept open by fire and grazing where the rain would grow forest
 # (the climate alone makes them temperate forest): [(lat, lon, radius_km), ...]. Within
 # the radius, forest and savanna become grassland.
